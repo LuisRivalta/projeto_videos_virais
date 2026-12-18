@@ -1,0 +1,5 @@
+{"voz":"pt-BR-AntonioNeural","rapido":1.12,"gap":0.15,
+ "gaps":{"1":0.1,"3":0.2,"4":0.45,"6":0.4,"7":0.2,"8":0.5,"10":0.5,"12":0.2,"13":0.45,"14":0.25,"15":0.4,"16":0.6,"17":1.0,"19":0.3,"20":0.6,"22":0.5,"24":0.6,"26":0.2,"27":0.6,"28":0.9},
+ "vozes":{"5":"pt-BR-FranciscaNeural","6":"pt-BR-FranciscaNeural","7":"pt-BR-FranciscaNeural","8":"pt-BR-FranciscaNeural","9":"pt-BR-FranciscaNeural","10":"pt-BR-FranciscaNeural","14":"pt-BR-FranciscaNeural","15":"pt-BR-FranciscaNeural","16":"pt-BR-FranciscaNeural","17":"pt-BR-FranciscaNeural"},
+ "filtros":{"5":"outra","6":"outra","7":"outra","8":"outra","9":"outra","10":"outra","14":"outra","15":"outra","16":"outra","17":"outra"},
+ "inicio":0.25,"cauda":4.2}
