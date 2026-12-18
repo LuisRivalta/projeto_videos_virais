@@ -1,0 +1,8 @@
+{
+ "voz": "pt-BR-AntonioNeural", "rapido": 1.12, "gap": 0.15, "inicio": 0.25, "cauda": 4.2,
+ "gaps": {"1": 0.2, "2": 0.35, "3": 0.2, "5": 0.4, "6": 0.3, "7": 0.35, "8": 0.7, "9": 0.2, "10": 0.25, "11": 0.25, "12": 0.3, "13": 0.5,
+          "14": 0.3, "16": 0.3, "17": 0.2, "18": 0.3, "19": 0.2, "20": 0.15, "21": 0.9, "22": 0.9, "23": 0.4, "24": 0.5, "25": 1.4, "26": 0.6, "27": 0.4},
+ "vozes": {"8": "pt-BR-FranciscaNeural", "10": "pt-BR-FranciscaNeural", "11": "pt-BR-FranciscaNeural", "12": "pt-BR-FranciscaNeural", "13": "pt-BR-FranciscaNeural",
+           "19": "pt-BR-FranciscaNeural", "26": "pt-BR-FranciscaNeural", "28": "pt-BR-FranciscaNeural"},
+ "filtros": {"8": "zeladora", "10": "crianca", "12": "crianca", "13": "crianca", "26": "zeladora", "28": "crianca"}
+}

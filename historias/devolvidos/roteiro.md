@@ -85,7 +85,7 @@ O medo vem de imagens concretas: terra escorrendo da boca, mãos de barro saindo
 
 ---
 
-## PARTE 2: "Qual dos dois?" (28 falas, 182 palavras)
+## PARTE 2: "Qual dos dois?" (28 falas, 182 palavras) (PRODUZIDA)
 
 1. N: Na parte 1, o Theo voltou do shopping com terra na boca.
 2. N: E agora havia dois: um no corredor, um na cama.

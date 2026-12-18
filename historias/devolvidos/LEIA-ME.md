@@ -32,6 +32,45 @@ corredor e, na câmera do quarto, dormindo na cama ao mesmo tempo. Roteiro das 6
 | 59 a 64 s | O do corredor vira a cabeça para trás: "Mãe. Não vai lá." |
 | 64 a 73 s | Na câmera, o da cama abre os olhos: "ELE MENTE". Corte e pergunta final. |
 
+## Parte 2: "Qual dos dois?" (pronta, v1)
+- **Vídeo:** `videos\Devolvidos - parte 2.mp4`, 75,7 s, 1080x1920.
+- **Capas:** `capa A.png` ("ELE NÃO É / SEU FILHO / e sabe o SEU NOME") e `capa B.png` ("A VOZ SAIU / DA BOCA /
+  DELE. ERA DE MULHER"). Mesma imagem: o Theo deitado, olhos fixos e a boca escancarada.
+- **Final:** o Caio segura a mão da Helena: "Não diz." Corte para o preto e "O QUE ELE TEM MEDO QUE ELA DIGA? /
+  SEGUE PRA NÃO PERDER A PARTE 3".
+- **Cenários:** sala (200, só a lembrança da parte 1), quarto (230, a cama agora tem pés), corredor (290) e o poço
+  debaixo da cama (320). O motor não desenha nada abaixo de y = 0, então o poço é um cenário à parte com o assoalho
+  em y = 3; a escada usa `unlit` com `glow` (sem `glow` o `unlit` sai preto).
+- **Efeito novo:** `ninar` (cantiga distante, desafinada, com eco) no `audio_reels`.
+
+| Tempo | Cena |
+|---|---|
+| 0 a 9 s | Lembrança: terra na boca, os dois Theos (corredor e câmera do quarto); a Helena corre. |
+| 9 a 20 s | O Theo da cama de olhos abertos, "GELADO"; a boca abre e sai a voz de mulher: "Devolve o meu, Helena." |
+| 20 a 33 s | O menino do corredor: "Não toca!", "Meu nome é CAIO", "30 ANOS". |
+| 33 a 51 s | O colchão treme, MÃOS de barro saem do assoalho, ela agarra o pé dele e ele SOME debaixo da cama. |
+| 51 a 66 s | Silêncio; debaixo da cama não tem chão: SÓ TERRA e uma escada; do fundo, a cantiga. |
+| 66 a 76 s | O Caio aperta a mão dela: "Não diz." Corte e pergunta final. |
+
+## Parte 3: "A regra" (pronta, v1)
+- **Vídeo:** `videos\Devolvidos - parte 3.mp4`, 70,1 s, 1080x1920.
+- **Capas:** `capa A.png` ("SE A MÃE DISSER / MEU FILHO / o verdadeiro APAGA", o Caio chorando com terra no canto
+  da boca) e `capa B.png` ("ELA SABIA / DO OUTRO / MENINO. NINGUÉM CONTOU", a dona Cida de olhos fechados).
+- **Final:** a voz do Theo sobe pelo ralo da pia: "Tem uma com o seu nome." Corte e "POR QUE A CIDA SABIA DO OUTRO
+  MENINO? / SEGUE PRA NÃO PERDER A PARTE 4".
+- **Cenários:** shopping (0), sala com a porta que abre e fecha (200), quarto (230), cozinha com a pia (320) e os
+  escombros do orfanato em preto e branco (380). Olho mágico = `clip-path: circle()` no canvas; os dez quartos =
+  o mesmo quarto com `hue-rotate` diferente em cada corte e a luz apagando.
+
+| Tempo | Cena |
+|---|---|
+| 0 a 9 s | Lembrança: o Theo arrastado pelas mãos de barro; o Caio chorando; a cozinha, "A REGRA". |
+| 9 a 24 s | "Explica. Agora." O shopping, os escombros de "1994", a zeladora de avental; "COMO EU". |
+| 24 a 30 s | "MEU FILHO" apagando letra por letra. |
+| 30 a 36 s | Dez quartos, uma criança dormindo em cada, a luz apagando: "DEZ". |
+| 36 a 57 s | A batida, o olho mágico, a Cida com a sopa, cheira o ar: "Cadê o outro?", "NINGUÉM CONTOU". |
+| 57 a 70 s | A porta fecha, o ralo da pia: "Mãe, tô no corredor das camas. Tem uma com o seu nome." |
+
 ## Como refazer uma parte
 Da pasta `arquivos\parteN\v1`: `audio_reels falas .`, `narracao .`, `ps2_longo . --snap ...`, `ps2_longo .`,
 `audio_reels mix .`, juntar `mudo.mp4` + `mix.wav` com o ffmpeg e `ps2_longo . --capa A` (e `B`). Ver
