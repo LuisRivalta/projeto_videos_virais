@@ -1,0 +1,653 @@
+{
+ "total": 54.43,
+ "linhas": [
+  {
+   "n": 1,
+   "texto": "Uma cidade foi atingida por um tsunami...",
+   "s": 0.25,
+   "e": 2.494,
+   "w": [
+    {
+     "w": "Uma",
+     "t": 0.285
+    },
+    {
+     "w": "cidade",
+     "t": 0.502
+    },
+    {
+     "w": "foi",
+     "t": 0.971
+    },
+    {
+     "w": "atingida",
+     "t": 1.12
+    },
+    {
+     "w": "por",
+     "t": 1.692
+    },
+    {
+     "w": "um",
+     "t": 1.818
+    },
+    {
+     "w": "tsunami",
+     "t": 1.921
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "texto": "de melado.",
+   "s": 2.544,
+   "e": 3.312,
+   "w": [
+    {
+     "w": "de",
+     "t": 2.579
+    },
+    {
+     "w": "melado",
+     "t": 2.762
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "texto": "Boston, 1919. Um tanque gigante guardava quase nove milhões de litros de melaço.",
+   "s": 3.662,
+   "e": 10.21,
+   "w": [
+    {
+     "w": "Boston",
+     "t": 3.697
+    },
+    {
+     "w": "1919",
+     "t": 4.395
+    },
+    {
+     "w": "Um",
+     "t": 6.582
+    },
+    {
+     "w": "tanque",
+     "t": 6.8
+    },
+    {
+     "w": "gigante",
+     "t": 7.12
+    },
+    {
+     "w": "guardava",
+     "t": 7.589
+    },
+    {
+     "w": "quase",
+     "t": 8.058
+    },
+    {
+     "w": "nove",
+     "t": 8.413
+    },
+    {
+     "w": "milhões",
+     "t": 8.699
+    },
+    {
+     "w": "de",
+     "t": 9.088
+    },
+    {
+     "w": "litros",
+     "t": 9.202
+    },
+    {
+     "w": "de",
+     "t": 9.557
+    },
+    {
+     "w": "melaço",
+     "t": 9.649
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "texto": "Ele vazava tanto que a empresa pintou o tanque de marrom...",
+   "s": 10.33,
+   "e": 13.192,
+   "w": [
+    {
+     "w": "Ele",
+     "t": 10.365
+    },
+    {
+     "w": "vazava",
+     "t": 10.582
+    },
+    {
+     "w": "tanto",
+     "t": 11.006
+    },
+    {
+     "w": "que",
+     "t": 11.36
+    },
+    {
+     "w": "a",
+     "t": 11.429
+    },
+    {
+     "w": "empresa",
+     "t": 11.452
+    },
+    {
+     "w": "pintou",
+     "t": 11.898
+    },
+    {
+     "w": "o",
+     "t": 12.264
+    },
+    {
+     "w": "tanque",
+     "t": 12.333
+    },
+    {
+     "w": "de",
+     "t": 12.665
+    },
+    {
+     "w": "marrom",
+     "t": 12.756
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "texto": "pra ninguém ver os vazamentos.",
+   "s": 13.312,
+   "e": 15.041,
+   "w": [
+    {
+     "w": "pra",
+     "t": 13.347
+    },
+    {
+     "w": "ninguém",
+     "t": 13.53
+    },
+    {
+     "w": "ver",
+     "t": 13.93
+    },
+    {
+     "w": "os",
+     "t": 14.136
+    },
+    {
+     "w": "vazamentos",
+     "t": 14.228
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "texto": "Quinze de janeiro. Um dia estranhamente quente.",
+   "s": 15.341,
+   "e": 18.537,
+   "w": [
+    {
+     "w": "Quinze",
+     "t": 15.376
+    },
+    {
+     "w": "de",
+     "t": 15.731
+    },
+    {
+     "w": "janeiro",
+     "t": 15.811
+    },
+    {
+     "w": "Um",
+     "t": 17.06
+    },
+    {
+     "w": "dia",
+     "t": 17.243
+    },
+    {
+     "w": "estranhamente",
+     "t": 17.461
+    },
+    {
+     "w": "quente",
+     "t": 18.101
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "texto": "Meio-dia e meia, os moradores ouvem tiros de metralhadora.",
+   "s": 18.657,
+   "e": 21.862,
+   "w": [
+    {
+     "w": "Meio-dia",
+     "t": 18.692
+    },
+    {
+     "w": "e",
+     "t": 19.207
+    },
+    {
+     "w": "meia",
+     "t": 19.252
+    },
+    {
+     "w": "os",
+     "t": 19.79
+    },
+    {
+     "w": "moradores",
+     "t": 19.893
+    },
+    {
+     "w": "ouvem",
+     "t": 20.397
+    },
+    {
+     "w": "tiros",
+     "t": 20.728
+    },
+    {
+     "w": "de",
+     "t": 21.049
+    },
+    {
+     "w": "metralhadora",
+     "t": 21.129
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "texto": "Eram os rebites do tanque estourando.",
+   "s": 21.982,
+   "e": 23.963,
+   "w": [
+    {
+     "w": "Eram",
+     "t": 22.017
+    },
+    {
+     "w": "os",
+     "t": 22.314
+    },
+    {
+     "w": "rebites",
+     "t": 22.406
+    },
+    {
+     "w": "do",
+     "t": 22.875
+    },
+    {
+     "w": "tanque",
+     "t": 23.012
+    },
+    {
+     "w": "estourando",
+     "t": 23.31
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "texto": "Uma onda de melado de quase oito metros invade as ruas...",
+   "s": 24.213,
+   "e": 27.383,
+   "w": [
+    {
+     "w": "Uma",
+     "t": 24.247
+    },
+    {
+     "w": "onda",
+     "t": 24.499
+    },
+    {
+     "w": "de",
+     "t": 24.785
+    },
+    {
+     "w": "melado",
+     "t": 24.877
+    },
+    {
+     "w": "de",
+     "t": 25.266
+    },
+    {
+     "w": "quase",
+     "t": 25.392
+    },
+    {
+     "w": "oito",
+     "t": 25.746
+    },
+    {
+     "w": "metros",
+     "t": 26.01
+    },
+    {
+     "w": "invade",
+     "t": 26.353
+    },
+    {
+     "w": "as",
+     "t": 26.788
+    },
+    {
+     "w": "ruas",
+     "t": 26.891
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "texto": "a mais de cinquenta quilômetros por hora.",
+   "s": 27.503,
+   "e": 29.587,
+   "w": [
+    {
+     "w": "a",
+     "t": 27.538
+    },
+    {
+     "w": "mais",
+     "t": 27.641
+    },
+    {
+     "w": "de",
+     "t": 27.916
+    },
+    {
+     "w": "cinquenta",
+     "t": 28.007
+    },
+    {
+     "w": "quilômetros",
+     "t": 28.499
+    },
+    {
+     "w": "por",
+     "t": 29.06
+    },
+    {
+     "w": "hora",
+     "t": 29.243
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "texto": "Derruba casas. Arrasta carroças. Entorta os trilhos do trem.",
+   "s": 29.707,
+   "e": 34.985,
+   "w": [
+    {
+     "w": "Derruba",
+     "t": 29.742
+    },
+    {
+     "w": "casas",
+     "t": 30.234
+    },
+    {
+     "w": "Arrasta",
+     "t": 31.552
+    },
+    {
+     "w": "carroças",
+     "t": 32.044
+    },
+    {
+     "w": "Entorta",
+     "t": 33.463
+    },
+    {
+     "w": "os",
+     "t": 34.012
+    },
+    {
+     "w": "trilhos",
+     "t": 34.149
+    },
+    {
+     "w": "do",
+     "t": 34.504
+    },
+    {
+     "w": "trem.",
+     "t": 34.63
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "texto": "Quem foi pego não conseguia sair.",
+   "s": 35.105,
+   "e": 36.903,
+   "w": [
+    {
+     "w": "Quem",
+     "t": 35.14
+    },
+    {
+     "w": "foi",
+     "t": 35.346
+    },
+    {
+     "w": "pego",
+     "t": 35.518
+    },
+    {
+     "w": "não",
+     "t": 35.77
+    },
+    {
+     "w": "conseguia",
+     "t": 35.953
+    },
+    {
+     "w": "sair",
+     "t": 36.467
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "texto": "Quanto mais se mexia, mais afundava.",
+   "s": 37.023,
+   "e": 39.256,
+   "w": [
+    {
+     "w": "Quanto",
+     "t": 37.058
+    },
+    {
+     "w": "mais",
+     "t": 37.378
+    },
+    {
+     "w": "se",
+     "t": 37.619
+    },
+    {
+     "w": "mexia",
+     "t": 37.722
+    },
+    {
+     "w": "mais",
+     "t": 38.351
+    },
+    {
+     "w": "afundava",
+     "t": 38.534
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "texto": "À noite, o frio voltou... e o melado endureceu.",
+   "s": 39.756,
+   "e": 42.812,
+   "w": [
+    {
+     "w": "À",
+     "t": 39.79
+    },
+    {
+     "w": "noite",
+     "t": 39.893
+    },
+    {
+     "w": "o",
+     "t": 40.523
+    },
+    {
+     "w": "frio",
+     "t": 40.591
+    },
+    {
+     "w": "voltou",
+     "t": 40.877
+    },
+    {
+     "w": "e",
+     "t": 41.621
+    },
+    {
+     "w": "o",
+     "t": 41.713
+    },
+    {
+     "w": "melado",
+     "t": 41.758
+    },
+    {
+     "w": "endureceu",
+     "t": 42.182
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "texto": "Vinte e uma pessoas morreram.",
+   "s": 43.412,
+   "e": 44.981,
+   "w": [
+    {
+     "w": "Vinte",
+     "t": 43.447
+    },
+    {
+     "w": "e",
+     "t": 43.767
+    },
+    {
+     "w": "uma",
+     "t": 43.79
+    },
+    {
+     "w": "pessoas",
+     "t": 43.939
+    },
+    {
+     "w": "morreram",
+     "t": 44.408
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "texto": "E dizem que até hoje, nos dias quentes...",
+   "s": 45.881,
+   "e": 48.422,
+   "w": [
+    {
+     "w": "E",
+     "t": 45.916
+    },
+    {
+     "w": "dizem",
+     "t": 46.053
+    },
+    {
+     "w": "que",
+     "t": 46.419
+    },
+    {
+     "w": "até",
+     "t": 46.522
+    },
+    {
+     "w": "hoje",
+     "t": 46.762
+    },
+    {
+     "w": "nos",
+     "t": 47.346
+    },
+    {
+     "w": "dias",
+     "t": 47.529
+    },
+    {
+     "w": "quentes",
+     "t": 47.838
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "texto": "o bairro ainda tem cheiro de melado.",
+   "s": 48.572,
+   "e": 50.427,
+   "w": [
+    {
+     "w": "o",
+     "t": 48.607
+    },
+    {
+     "w": "bairro",
+     "t": 48.722
+    },
+    {
+     "w": "ainda",
+     "t": 49.111
+    },
+    {
+     "w": "tem",
+     "t": 49.385
+    },
+    {
+     "w": "cheiro",
+     "t": 49.545
+    },
+    {
+     "w": "de",
+     "t": 49.877
+    },
+    {
+     "w": "melado",
+     "t": 49.957
+    }
+   ]
+  }
+ ]
+}
