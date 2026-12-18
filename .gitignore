@@ -1,0 +1,14 @@
+# temporários e vídeos sem som: o gerador recria (ver documentacao\INSTALACAO.md)
+.work/
+stills/
+revisao/
+tmp/
+*.snaps/
+.mudo*
+*mudo.mp4
+*.wav
+node_modules
+__pycache__/
+*.pyc
+.claude/scheduled_tasks.lock
+.claude/settings.local.json
