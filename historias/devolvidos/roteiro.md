@@ -187,7 +187,7 @@ O medo vem de imagens concretas: terra escorrendo da boca, mãos de barro saindo
 
 ---
 
-## PARTE 4: "O corredor das camas" (29 falas, 175 palavras)
+## PARTE 4: "O corredor das camas" (29 falas, 175 palavras) (PRODUZIDA)
 
 1. N: Na parte 3, a voz do Theo saiu do ralo da pia.
 2. N: A Helena decidiu descer.

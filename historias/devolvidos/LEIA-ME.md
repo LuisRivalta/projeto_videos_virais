@@ -71,6 +71,22 @@ corredor e, na câmera do quarto, dormindo na cama ao mesmo tempo. Roteiro das 6
 | 36 a 57 s | A batida, o olho mágico, a Cida com a sopa, cheira o ar: "Cadê o outro?", "NINGUÉM CONTOU". |
 | 57 a 70 s | A porta fecha, o ralo da pia: "Mãe, tô no corredor das camas. Tem uma com o seu nome." |
 
+## Parte 4: "O corredor das camas" (pronta, v1)
+- **Vídeo:** `videos\Devolvidos - parte 4.mp4`, 80,4 s, 1080x1920.
+- **Capas:** `capa A.png` ("A CAMA TINHA / O NOME DELA / reservada PRA MÃE", a plaquinha "HELENA. RESERVADA." na
+  cama vazia) e `capa B.png` ("CENTENAS DE / CRIANÇAS / todas de olhos ABERTOS", a fileira de rostos vista de cima).
+- **Final:** a Cida vira com a colher: "Eu trouxe sopa, Helena. Pro Theo ficar forte." Corte e "VOCÊ TERIA
+  DESCIDO? / SEGUE PRA NÃO PERDER A PARTE 5".
+- **Cenários:** pia (320), garagem com a porta de ferro que cede (200), escada de terra só com a lanterna (260) e o
+  corredor das camas (300): 46 camas de cada lado, rostos de olhos abertos numa textura só, plaquinhas com nome.
+
+| Tempo | Cena |
+|---|---|
+| 0 a 17 s | O ralo; a Helena desce à garagem com o Caio; a porta cinza "SÓ ABRE PRA MÃE", "CEDEU". |
+| 17 a 37 s | A escada de terra; o corredor; "CENTENAS" de crianças "SEM PISCAR"; Pedro, Ana, Lucas: "TODAS DISSERAM". |
+| 37 a 62 s | A cama com a luz acesa: "THEO. MÃE AINDA NÃO"; o abraço, "FRIO", o peito sobe; "HELENA. RESERVADA.", "QUENTE". |
+| 62 a 80 s | As luzes apagam; voltam com a Cida ajoelhada dando sopa de terra; ela vira: "FORTE". |
+
 ## Como refazer uma parte
 Da pasta `arquivos\parteN\v1`: `audio_reels falas .`, `narracao .`, `ps2_longo . --snap ...`, `ps2_longo .`,
 `audio_reels mix .`, juntar `mudo.mp4` + `mix.wav` com o ffmpeg e `ps2_longo . --capa A` (e `B`). Ver
