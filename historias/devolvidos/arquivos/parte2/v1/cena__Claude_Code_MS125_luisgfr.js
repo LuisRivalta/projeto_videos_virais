@@ -1,13 +1,13 @@
 // [CLAUDE-CODE-AUDIT]
-// ID                 : 20261218-170224-6106
+// ID                 : 20261218-171208-a0ff
 // Tipo de item       : Arquivo JavaScript
 // Autores            : luisgfr; MS125; Claude Code
 // Titulo             : Cena Devolvidos parte 2
 // Assunto            : Cena 3D PS2 da parte 2 da serie Devolvidos
-// Origem             : solicitacao do usuario
-// Motivo             : Usuario pediu para produzir todos os episodios da serie Devolvidos, um de cada vez
+// Origem             : iniciativa do Claude
+// Motivo             : Ajustar enquadramentos que sairam ruins na revisao da folha de quadros
 // Criado em          : 2026-12-18 17:02:24
-// Ultima modificacao : 2026-12-18 16:35:04
+// Ultima modificacao : 2026-12-18 17:12:08
 // Registro           : C:\Users\luisgfr\biblioteca-claude\logs\claude-auditoria.log
 // [/CLAUDE-CODE-AUDIT]
 // ██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████

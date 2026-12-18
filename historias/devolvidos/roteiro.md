@@ -137,7 +137,7 @@ O medo vem de imagens concretas: terra escorrendo da boca, mãos de barro saindo
 
 ---
 
-## PARTE 3: "A regra" (28 falas, 180 palavras)
+## PARTE 3: "A regra" (28 falas, 180 palavras) (PRODUZIDA)
 
 1. N: Na parte 2, o Theo foi arrastado para baixo da cama.
 2. N: E o menino do corredor pediu: não diga "meu filho".

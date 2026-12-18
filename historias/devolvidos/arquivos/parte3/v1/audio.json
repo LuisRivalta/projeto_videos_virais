@@ -1,0 +1,11 @@
+{
+ "voz": "pt-BR-AntonioNeural", "rapido": 1.12, "gap": 0.15, "inicio": 0.25, "cauda": 4.2,
+ "gaps": {"1": 0.2, "2": 0.35, "3": 0.3, "4": 0.35, "5": 0.25, "6": 0.3, "7": 0.3, "8": 0.4, "9": 0.6, "10": 0.35, "11": 0.5, "12": 0.25, "13": 0.5, "14": 0.9,
+          "15": 0.3, "16": 0.25, "17": 0.4, "18": 0.3, "19": 0.2, "20": 0.5, "21": 0.4, "22": 0.3, "23": 0.4, "24": 0.5, "25": 0.2, "26": 0.7, "27": 0.4},
+ "vozes": {"4": "pt-BR-FranciscaNeural", "5": "pt-BR-FranciscaNeural", "6": "pt-BR-FranciscaNeural", "7": "pt-BR-FranciscaNeural", "8": "pt-BR-FranciscaNeural",
+           "9": "pt-BR-FranciscaNeural", "10": "pt-BR-FranciscaNeural", "11": "pt-BR-FranciscaNeural", "12": "pt-BR-FranciscaNeural", "13": "pt-BR-FranciscaNeural",
+           "14": "pt-BR-FranciscaNeural", "18": "pt-BR-FranciscaNeural", "21": "pt-BR-FranciscaNeural", "22": "pt-BR-FranciscaNeural", "23": "pt-BR-FranciscaNeural",
+           "27": "pt-BR-FranciscaNeural", "28": "pt-BR-FranciscaNeural"},
+ "filtros": {"5": "crianca", "6": "crianca", "7": "crianca", "8": "crianca", "9": "crianca", "10": "crianca", "11": "crianca", "12": "crianca", "13": "crianca", "14": "crianca",
+             "18": "grave", "21": "grave", "23": "grave", "27": "crianca_tel", "28": "crianca_tel"}
+}
