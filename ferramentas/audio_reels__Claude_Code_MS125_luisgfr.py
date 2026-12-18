@@ -1,13 +1,13 @@
 # [CLAUDE-CODE-AUDIT]
-# ID                 : 20261218-164333-17c8
+# ID                 : 20261218-171502-a796
 # Tipo de item       : Script Python
 # Autores            : luisgfr; MS125; Claude Code
 # Titulo             : Audio dos videos do perfil (generico)
 # Assunto            : Gera as falas com edge-tts, monta a narracao com pausas e a linha do tempo das palavras, e mixa efeitos sonoros e trilha com ffmpeg, para qualquer video
 # Origem             : solicitacao do usuario
-# Motivo             : Acrescentar o efeito de cantiga de ninar pedido pelo roteiro da parte 2
+# Motivo             : A parte 5 tem um coro de criancas dizendo Diz e faltava um filtro de voz para isso
 # Criado em          : 2026-12-18 11:23:40
-# Ultima modificacao : 2026-12-18 16:43:33
+# Ultima modificacao : 2026-12-18 17:15:02
 # Registro           : C:\Users\luisgfr\biblioteca-claude\logs\claude-auditoria.log
 # [/CLAUDE-CODE-AUDIT]
 """Audio dos videos do perfil (so biblioteca padrao + ffmpeg no PATH). Vale para qualquer video.
@@ -38,7 +38,9 @@ FILTROS = {'telefone': ',highpass=f=420,lowpass=f=3000,acompressor=threshold=0.1
            # velha: 15% mais grave
            'grave': ',asetrate=20400,aresample=48000,atempo=1.1765',
            # coisa que fala pela boca de alguém: bem grave, tremida e com eco duplo
-           'zeladora': ',asetrate=18000,aresample=48000,atempo=1.3333,vibrato=f=7:d=0.35,aecho=0.8:0.6:40|95:0.45|0.3,volume=1.4'}
+           'zeladora': ',asetrate=18000,aresample=48000,atempo=1.3333,vibrato=f=7:d=0.35,aecho=0.8:0.6:40|95:0.45|0.3,volume=1.4',
+           # coro de crianças: voz de criança dobrada em várias camadas defasadas
+           'coro': ',asetrate=29280,aresample=48000,atempo=0.8197,chorus=0.6:0.9:45|70|95|120:0.5|0.45|0.4|0.35:0.3|0.5|0.4|0.6:2|3|2.5|3.5,aecho=0.8:0.6:80|160:0.4|0.25,volume=1.6'}
 
 
 def ff(*args):

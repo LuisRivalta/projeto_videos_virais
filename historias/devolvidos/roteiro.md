@@ -239,7 +239,7 @@ O medo vem de imagens concretas: terra escorrendo da boca, mãos de barro saindo
 
 ---
 
-## PARTE 5: "A zeladora" (31 falas, 181 palavras)
+## PARTE 5: "A zeladora" (31 falas, 181 palavras) (PRODUZIDA)
 
 1. N: Na parte 4, a Helena achou o Theo no corredor das camas.
 2. N: E a dona Cida estava ali, com uma colher de terra.

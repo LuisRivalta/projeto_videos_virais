@@ -87,6 +87,26 @@ corredor e, na câmera do quarto, dormindo na cama ao mesmo tempo. Roteiro das 6
 | 37 a 62 s | A cama com a luz acesa: "THEO. MÃE AINDA NÃO"; o abraço, "FRIO", o peito sobe; "HELENA. RESERVADA.", "QUENTE". |
 | 62 a 80 s | As luzes apagam; voltam com a Cida ajoelhada dando sopa de terra; ela vira: "FORTE". |
 
+## Parte 5: "A zeladora" (pronta, v1)
+- **Vídeo:** `videos\Devolvidos - parte 5.mp4`, 73,4 s, 1080x1920.
+- **Capas:** `capa A.png` ("SÓ PRECISA DE / DUAS / palavras: MEU FILHO", a Helena de boca aberta) e `capa B.png`
+  ("A COLHER / CHEGOU NA BOCA / dele. E ele ACORDOU", a colher de terra na boca do Theo).
+- **Final:** o Theo abre os olhos: "Mãe, não." A Helena abre a boca: "Meu fi—" e corte seco. "O QUE VOCÊ TERIA
+  DITO? / SEGUE PRA VER A PARTE 6".
+- **Cenário:** só o corredor das camas (300). O rosto da Cida racha em três texturas (inteiro, rachado, com terra);
+  as crianças sentadas são duas malhas prontas (olhando o corredor e viradas para a Helena) trocadas por
+  visibilidade; o flashback de 1994 é o mesmo corredor em preto e branco com escombros caindo.
+- **Voz:** filtro novo `coro` no `audio_reels` (voz de criança em camadas) para o "Diz. Diz. Diz.".
+
+| Tempo | Cena |
+|---|---|
+| 0 a 7 s | Lembrança no corredor; a colher de terra pingando; "Era você." |
+| 7 a 22 s | A Cida, luz de baixo: zeladora, "1994" em preto e branco; o rosto "RACHOU", "TERRA SECA". |
+| 22 a 30 s | Luz fria: "toda mãe que diz meu filho me dá calor", "30 ANOS COM FRIO". |
+| 30 a 46 s | O Caio grita "NUNCA DEVOLVE"; "HOJE", "DIZ pro Caio", "INTEIRO"; o Caio chora terra. |
+| 46 a 56 s | Todas as crianças sentam ao mesmo tempo, as cabeças viram; o coro: "DIZ." três vezes. |
+| 56 a 73 s | Theo, Caio, colher; a colher na boca; o Theo abre os olhos: "Mãe, não."; "Meu fi—" e preto. |
+
 ## Como refazer uma parte
 Da pasta `arquivos\parteN\v1`: `audio_reels falas .`, `narracao .`, `ps2_longo . --snap ...`, `ps2_longo .`,
 `audio_reels mix .`, juntar `mudo.mp4` + `mix.wav` com o ffmpeg e `ps2_longo . --capa A` (e `B`). Ver
