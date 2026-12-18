@@ -1,0 +1,29 @@
+@font-face{font-family:'Mont';font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+#hud{display:none}
+.stroke{text-shadow:-5px -5px 0 #000,5px -5px 0 #000,-5px 5px 0 #000,5px 5px 0 #000,0 -7px 0 #000,0 7px 0 #000,-7px 0 0 #000,7px 0 0 #000,0 10px 0 #000}
+#cap{position:absolute;left:15px;width:1050px;top:1130px;text-align:center;font:800 84px/1.05 'Mont';color:#fff;white-space:nowrap;visibility:hidden;transform-origin:50% 60%}
+#cap .k{color:#ffe21a}
+#cap.fone{color:#8fe6ff}
+#cap.outra{color:#ffb0a8}
+#big{position:absolute;left:0;width:1080px;top:560px;text-align:center;font:400 180px/1 'Archivo Black';color:#fff;white-space:nowrap;visibility:hidden;transform-origin:50% 50%}
+#big small{display:block;margin-top:14px;font:800 70px/1.1 'Mont';color:#ffe21a}
+#big.stamp{color:#ff3b2a}
+#top{position:absolute;left:0;width:1080px;top:300px;text-align:center;font:800 96px/1 'Mont';color:#ffe21a;visibility:hidden}
+#parte{position:absolute;left:60px;top:240px;padding:14px 28px;background:#e0261b;color:#fff;font:800 46px/1 'Mont';border-radius:10px;visibility:hidden;box-shadow:0 7px 0 #000}
+#flash,#fade{position:absolute;inset:0;opacity:0;pointer-events:none}
+#flash{background:#fff}
+#fade{background:#000}
+#cta{position:absolute;left:60px;width:960px;top:640px;text-align:center;font:800 100px/1.1 'Mont';color:#fff;visibility:hidden;transform-origin:50% 50%}
+#cta small{display:block;margin-top:44px;font:800 54px/1.2 'Mont';color:#ffe21a}
+.capa{position:absolute;left:0;width:1080px;text-align:center;visibility:hidden}
+#shade{top:0;height:1920px;background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,0) 36%,rgba(0,0,0,0) 62%,rgba(0,0,0,.8) 86%)}
+#tag{top:270px;left:390px;width:300px;padding:12px 0;background:#e0261b;color:#fff;font:800 46px/1 'Mont';border-radius:10px;box-shadow:0 7px 0 #000}
+#l1{top:370px;font:800 104px/1 'Mont';color:#fff}
+#l2{top:480px;font:400 190px/1 'Archivo Black';color:#ffe21a;transform:rotate(-3deg)}
+#l3{top:1400px;font:800 78px/1.15 'Mont';color:#fff}
+#l3 .red{background:#e0261b;padding:0 16px;text-shadow:none}
+#arrow{position:absolute;width:220px;visibility:hidden}
+
+#camui{position:absolute;inset:0;visibility:hidden;pointer-events:none;padding:250px 70px;font:700 44px/1.3 monospace;color:#d8ffd8;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 3px,transparent 3px 7px);box-shadow:inset 0 0 220px rgba(0,0,0,.85)}
+#camui b{color:#ff3a3a}
+#cta{font-size:88px}

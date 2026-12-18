@@ -1,0 +1,7 @@
+{
+ "voz": "pt-BR-AntonioNeural", "rapido": 1.12, "gap": 0.15, "inicio": 0.25, "cauda": 4.2,
+ "gaps": {"1": 0.4, "3": 0.15, "4": 0.45, "5": 0.3, "6": 0.3, "9": 0.3, "12": 0.45, "14": 0.3, "15": 0.5, "16": 0.2,
+          "17": 0.5, "18": 0.3, "19": 0.45, "21": 0.55, "22": 0.2, "23": 0.45, "25": 0.6, "26": 0.35, "27": 0.55, "28": 0.45},
+ "vozes": {"5": "pt-BR-FranciscaNeural", "14": "pt-BR-FranciscaNeural", "27": "pt-BR-FranciscaNeural", "29": "pt-BR-FranciscaNeural"},
+ "filtros": {"5": "crianca", "14": "grave", "27": "crianca", "29": "crianca_tel"}
+}

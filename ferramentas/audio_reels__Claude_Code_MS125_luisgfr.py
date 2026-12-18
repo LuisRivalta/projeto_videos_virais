@@ -1,13 +1,13 @@
 # [CLAUDE-CODE-AUDIT]
-# ID                 : 20261218-155251-11d0
+# ID                 : 20261218-164333-17c8
 # Tipo de item       : Script Python
 # Autores            : luisgfr; MS125; Claude Code
 # Titulo             : Audio dos videos do perfil (generico)
 # Assunto            : Gera as falas com edge-tts, monta a narracao com pausas e a linha do tempo das palavras, e mixa efeitos sonoros e trilha com ffmpeg, para qualquer video
-# Origem             : iniciativa do Claude
-# Motivo             : Passa a chamar a copia do narrador ao lado dele, para funcionar em outro PC
+# Origem             : solicitacao do usuario
+# Motivo             : Acrescentar o efeito de cantiga de ninar pedido pelo roteiro da parte 2
 # Criado em          : 2026-12-18 11:23:40
-# Ultima modificacao : 2026-12-18 15:52:51
+# Ultima modificacao : 2026-12-18 16:43:33
 # Registro           : C:\Users\luisgfr\biblioteca-claude\logs\claude-auditoria.log
 # [/CLAUDE-CODE-AUDIT]
 """Audio dos videos do perfil (so biblioteca padrao + ffmpeg no PATH). Vale para qualquer video.
@@ -31,7 +31,14 @@ NARRADOR = Path(__file__).with_name('narracao__Claude_Code_MS125_luisgfr.py')   
 PADRAO = {'voz': 'pt-BR-AntonioNeural', 'rapido': 1.12, 'gap': 0.12, 'gaps': {}, 'inicio': 0.25, 'cauda': 4.2}
 FILTROS = {'telefone': ',highpass=f=420,lowpass=f=3000,acompressor=threshold=0.1:ratio=6,volume=1.6',   # voz saindo do celular
            # voz "do outro lado": 8% mais grave sem mudar a duração (fala do edge-tts em 24 kHz) + eco curto
-           'outra': ',asetrate=22080,aresample=48000,atempo=1.0870,aecho=0.8:0.5:70:0.22'}
+           'outra': ',asetrate=22080,aresample=48000,atempo=1.0870,aecho=0.8:0.5:70:0.22',
+           # criança: 22% mais aguda sem mudar a duração + eco leve; "_tel" sai pelo celular
+           'crianca': ',asetrate=29280,aresample=48000,atempo=0.8197,aecho=0.8:0.4:45:0.18',
+           'crianca_tel': ',asetrate=29280,aresample=48000,atempo=0.8197,highpass=f=420,lowpass=f=3000,acompressor=threshold=0.1:ratio=6,volume=1.6',
+           # velha: 15% mais grave
+           'grave': ',asetrate=20400,aresample=48000,atempo=1.1765',
+           # coisa que fala pela boca de alguém: bem grave, tremida e com eco duplo
+           'zeladora': ',asetrate=18000,aresample=48000,atempo=1.3333,vibrato=f=7:d=0.35,aecho=0.8:0.6:40|95:0.45|0.3,volume=1.4'}
 
 
 def ff(*args):
@@ -120,6 +127,10 @@ SFX = {
     'rasga':   "anoisesrc=c=white:a=0.8:d=0.5,bandpass=f=2400:width_type=h:w=2600,volume='0.55+0.45*sin(2*PI*41*t)':eval=frame,afade=t=out:st=0.3:d=0.2",
     'chama':   "aevalsrc='0.22*sin(2*PI*425*t)*lt(mod(t,1.1),0.55)':d=1.6,highpass=f=300,lowpass=f=3000",   # tom de chamada
     'vibra':   "aevalsrc='0.5*sin(2*PI*165*t)*lt(mod(t,0.45),0.28)':d=0.9,lowpass=f=900",
+    # cantiga de ninar distante, desafinada e com eco (4 s)
+    'ninar':   "aevalsrc='0.16*sin(2*PI*(if(lt(t,0.6),523,if(lt(t,1.2),440,if(lt(t,1.8),494,if(lt(t,2.6),392,if(lt(t,3.2),440,330))))))*(1+0.004*sin(2*PI*5*t))*t)*(0.6+0.4*abs(sin(PI*t/0.6)))':d=4,aecho=0.8:0.7:300|600:0.5|0.35,lowpass=f=2200,afade=t=in:d=0.4,afade=t=out:st=3.2:d=0.8",
+    'rosna':   "anoisesrc=c=brown:a=0.9:d=1.4,bandpass=f=170:width_type=h:w=120,volume='2.2*(0.6+0.4*sin(2*PI*23*t))':eval=frame,afade=t=in:d=0.2,afade=t=out:st=1.0:d=0.4",   # cachorro
+    'bate':    "aevalsrc='0.9*(sin(2*PI*(110-60*t)*t)*exp(-30*t)+sin(2*PI*(110-60*(t-0.28))*(t-0.28))*exp(-30*(t-0.28))*gte(t,0.28)+sin(2*PI*(110-60*(t-0.56))*(t-0.56))*exp(-30*(t-0.56))*gte(t,0.56))':d=0.9,lowpass=f=800",   # três batidas na porta
 }
 # efeitos que pedem "d" (duração)
 SFXD = {
