@@ -107,6 +107,25 @@ corredor e, na câmera do quarto, dormindo na cama ao mesmo tempo. Roteiro das 6
 | 46 a 56 s | Todas as crianças sentam ao mesmo tempo, as cabeças viram; o coro: "DIZ." três vezes. |
 | 56 a 73 s | Theo, Caio, colher; a colher na boca; o Theo abre os olhos: "Mãe, não."; "Meu fi—" e preto. |
 
+## Parte 6: "Os dois" (pronta, v1, final da série)
+- **Vídeo:** `videos\Devolvidos - parte 6.mp4`, 77,3 s, 1080x1920.
+- **Capas:** `capa A.png` ("ELA DISSE / MEU FILHO / aos DOIS", os dois meninos idênticos na mesa) e `capa B.png`
+  ("QUEM CONTA / ISSO? / ele jura que NÃO SABE", o menino que virou a cabeça e sorri).
+- **Final:** de pé às três da manhã, de frente pra parede; a cabeça vira inteira e ele sorri; corte em
+  "levantado". "QUAL DOS DOIS ESTÁ CONTANDO? / COMENTA AQUI EMBAIXO". Emenda no começo da parte 1 (loop).
+- **Cenários:** corredor das camas (300) com o teto caindo, escada de terra (260), garagem com o portão de sol
+  (200), banheiro (440), cozinha com os pratos de tomate (400) e o corredor de casa à noite (470). Das falas 20 a
+  28 o narrador é um dos meninos (voz de criança); 20 a 25 ficam no preto, com vislumbres de 0,4 s.
+
+| Tempo | Cena |
+|---|---|
+| 0 a 14 s | "ESCOLHA UM"; "Theo. Você é meu filho." "Caio. Você também." "DOIS"; silêncio. |
+| 14 a 27 s | A colher cai; a Cida derrete e afunda; o teto cai; as crianças tossem terra e "ACORDARAM". |
+| 27 a 35 s | A Helena com os dois no colo, escada acima; o sol na garagem. |
+| 35 a 49 s | Banho, tomate, "IDÊNTICOS", "QUAL É QUAL?", "CARNE". |
+| 49 a 66 s | Preto: "SOU EU", sopa, corredor, camas, "QUAL EU SOU?". |
+| 66 a 77 s | O menino de frente pra parede; a cabeça vira, "SORRINDO"; corte e a pergunta. |
+
 ## Como refazer uma parte
 Da pasta `arquivos\parteN\v1`: `audio_reels falas .`, `narracao .`, `ps2_longo . --snap ...`, `ps2_longo .`,
 `audio_reels mix .`, juntar `mudo.mp4` + `mix.wav` com o ffmpeg e `ps2_longo . --capa A` (e `B`). Ver

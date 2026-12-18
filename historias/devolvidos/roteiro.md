@@ -295,7 +295,7 @@ O medo vem de imagens concretas: terra escorrendo da boca, mãos de barro saindo
 
 ---
 
-## PARTE 6: "Os dois" (28 falas, 185 palavras)
+## PARTE 6: "Os dois" (28 falas, 185 palavras) (PRODUZIDA)
 
 1. N: Na parte 5, a Helena ia dizer "meu filho" para salvar o Theo.
 2. N: Só que ela olhou para os dois.
