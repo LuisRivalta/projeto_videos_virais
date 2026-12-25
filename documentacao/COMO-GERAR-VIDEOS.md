@@ -57,6 +57,12 @@ ser apagados, o gerador recria.
   - o melado (`city.js`) precisa de reflexo fraco e quente, porque o reflexo do céu o deixa cinza;
   - palavra grande demais encolhe sozinha (`660 / letras`);
   - a legenda tem limite firme de 16 letras.
+- O que o Rabicópolis ensinou (comédia; base pronta em `historias\rabicopolis\arquivos\v1`):
+  - `src\kit.js` tem bonequinhos, pulga, cachorro, cidade e rua prontos para reaproveitar;
+  - a cena pode devolver `up: 120` para subir a imagem e tirar o rosto de trás da legenda;
+  - `render_partes.sh` renderiza em 4 partes paralelas (79 s de vídeo em uns 4 minutos);
+  - `audio_reels` ganhou as vozes `prefeito`, `estacao` e `ceu` e o efeito `arquivo` (um `.wav` da pasta, como a
+    trilha); a música precisa ficar uns 11 dB abaixo da voz.
 
 ## Receita PS2 (a da Desaparecida, skill `ps2`)
 O `build.py` da skill só faz cenas de 4,4 s. Para um vídeo inteiro, use

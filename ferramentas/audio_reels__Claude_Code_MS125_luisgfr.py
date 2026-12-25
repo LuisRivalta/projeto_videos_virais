@@ -29,7 +29,11 @@ from pathlib import Path
 
 NARRADOR = Path(__file__).with_name('narracao__Claude_Code_MS125_luisgfr.py')   # edge-tts + tempo de cada palavra
 PADRAO = {'voz': 'pt-BR-AntonioNeural', 'rapido': 1.12, 'gap': 0.12, 'gaps': {}, 'inicio': 0.25, 'cauda': 4.2}
-FILTROS = {'telefone': ',highpass=f=420,lowpass=f=3000,acompressor=threshold=0.1:ratio=6,volume=1.6',   # voz saindo do celular
+FILTROS = {# comédia: bonequinho em pânico (17% mais agudo), alto-falante de estação e voz que vem do céu
+           'prefeito': ',asetrate=28080,aresample=48000,atempo=0.8547,acompressor=threshold=0.12:ratio=4,volume=1.5',
+           'estacao': ',highpass=f=500,lowpass=f=3400,acompressor=threshold=0.1:ratio=6,aecho=0.8:0.6:110|220:0.35|0.2,volume=3.4,alimiter=limit=0.8',
+           'ceu': ',asetrate=21120,aresample=48000,atempo=1.1364,lowpass=f=2600,aecho=0.8:0.7:120|260:0.4|0.25,volume=1.5',
+           'telefone': ',highpass=f=420,lowpass=f=3000,acompressor=threshold=0.1:ratio=6,volume=1.6',   # voz saindo do celular
            # voz "do outro lado": 8% mais grave sem mudar a duração (fala do edge-tts em 24 kHz) + eco curto
            'outra': ',asetrate=22080,aresample=48000,atempo=1.0870,aecho=0.8:0.5:70:0.22',
            # criança: 22% mais aguda sem mudar a duração + eco leve; "_tel" sai pelo celular
@@ -147,6 +151,7 @@ def mix(p):
     total = tl['total']
     partes = ['[0]volume=1.25[vo]', f"anoisesrc=c=brown:a=0.5:d={total},lowpass=f=650,volume=0.05[amb]"]
     rot = ['[vo]', '[amb]']
+    extras = []
     for k, c in enumerate(cues):
         tipo, t, g = c['tipo'], c['t'], c.get('g', 1.0)
         ms = int(max(0, t) * 1000)
@@ -158,14 +163,21 @@ def mix(p):
             d = c['d']
             src = (f"aevalsrc='0.22*(sin(2*PI*110*t)+sin(2*PI*130.81*t)+sin(2*PI*164.81*t)+0.5*sin(2*PI*220*t))':d={d},"
                    f"tremolo=f=0.3:d=0.3,afade=t=in:d=1.5,afade=t=out:st={d - 2}:d=2")
+        elif tipo == 'arquivo':
+            src = ''
         elif tipo in SFXD:
             src = SFXD[tipo].format(d=c['d'], o=max(0.1, c['d'] - 1.5))
         else:
             src = SFX[tipo]
+        if tipo == 'arquivo':                    # som pronto da pasta (ex.: trilha.wav): {"tipo":"arquivo","src":"trilha.wav","t":0}
+            extras.append(p / c['src'])
+            partes.append(f'[{len(extras)}]aformat=channel_layouts=mono,volume={g},adelay={ms}|{ms}[c{k}]')
+            rot.append(f'[c{k}]')
+            continue
         partes.append(f'{src},volume={g},adelay={ms}|{ms}[c{k}]')
         rot.append(f'[c{k}]')
     grafo = ';'.join(partes) + f";{''.join(rot)}amix=inputs={len(rot)}:normalize=0,atrim=0:{total},loudnorm=I=-14:TP=-1.0:LRA=9[a]"
-    ff('-i', p / 'vo.wav', '-filter_complex', grafo, '-map', '[a]', '-ar', 48000, '-ac', 2, p / 'mix.wav')
+    ff('-i', p / 'vo.wav', *[x for e in extras for x in ('-i', e)], '-filter_complex', grafo, '-map', '[a]', '-ar', 48000, '-ac', 2, p / 'mix.wav')
     print('mix.wav', total, 's,', len(cues), 'efeitos')
 
 
