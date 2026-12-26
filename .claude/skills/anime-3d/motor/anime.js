@@ -1,0 +1,18 @@
+// Porta de entrada: import { Palco, Ator, Luta, cam, V } from 'anime';
+export * from './base.js';
+export { Palco } from './palco.js';
+export { Ator } from './ator.js';
+export { Luta } from './luta.js';
+export * as cam from './camera.js';
+export { MOV, POSTURA, LISTA } from './movimentos.js';
+export { pose, resolve } from './ossos.js';
+export { CARAS, cara } from './corpo.js';
+export { criarArma, flecha } from './armas.js';
+export { cenarios } from './cenarios.js';
+export { Criatura, Bicho, Gosma, MOVB, pele } from './criatura.js';
+export { Kit } from './kit.js';
+export * as moveis from './moveis.js';
+export { halo } from './fx.js';
+export { ELEMENTOS, elem } from './magias.js';
+import { ELENCO as EL } from './personagens.js'; import { CRIATURAS as CR } from './criatura.js'; import { lista } from './base.js';
+export const ELENCO = lista(EL, 'personagem'), CRIATURAS = lista(CR, 'criatura');

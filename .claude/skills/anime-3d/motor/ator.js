@@ -1,0 +1,79 @@
+// Ator: corpo + linha do tempo de movimentos. Tudo e funcao do tempo t (segundos de cena); nada depende do quadro anterior.
+import { THREE, V, RAD, lerp, clamp, ss, trilha, RITMO, toon, luzes, semCorte, mk } from './base.js';
+import { BASE, CAMPOS, mistura, resolve, pose as mkPose, base3 } from './ossos.js';
+import { MOV, POSTURA, avalia, fim } from './movimentos.js';
+import { criarCorpo, cara, misturaCara } from './corpo.js';
+import { criarArma, posarArco } from './armas.js';
+export const mancha = () => { const m = new THREE.Mesh(MANCHA, MATM()); m.frustumCulled = false; m.renderOrder = -2; return m; };
+const MANCHA = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), MATM = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4, uniforms: { k: { value: 0 } }, vertexShader: 'varying vec2 u; void main(){ u=uv*2.-1.; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'varying vec2 u; uniform float k; void main(){ float d=1.-dot(u,u); if(d<=0.) discard; gl_FragColor=vec4(.004,.003,.012,k*d*d*(1.5-.5*d)); }' });
+const volta360 = (a, b) => { const r = { ...a }; for (const c of ['g', 'qr', 'c', 'h']) r[c] = a[c].map((x, i) => x + Math.round((b[c][i] - x) / 360) * 360); return r; };
+export class Ator {
+  // o: { nome, pos:[x,z], vira:graus, esc, postura, arma:'espada'|{tipo,...}, armaE, cara, vida, ...aparencia (ver corpo.js) }
+  constructor(cena, o = {}) {
+    this.nome = o.nome || 'ator'; this.o = o; this.esc = o.esc || 1; this.corpo = criarCorpo(o); this.G = this.corpo.G; cena.add(this.G); this.cena = cena; this.manchas = [mancha(), mancha(), mancha()]; cena.add(...this.manchas); this.vidaMax = o.vida ?? 100; this.dano = [];
+    this.acoes = []; this.post = []; this.base = [[-1e6, ...(o.pos || [0, 0])]]; this.imp = []; this.vir = [{ t: -1e6, a: o.vira || 0, d: 0 }]; this.alt = [[-1e6, 0]]; this.caras = [[-1e6, cara(o.cara || 'neutro'), 0]]; this.falas = []; this.visT = [[-1e6, true]]; this.armaT = [[-1e6, true]]; this.cache = new Map(); this.piso = () => 0; this.treme = [];
+    for (const k of ['arma', 'armaE']) if (o[k]) { const a = typeof o[k] === 'string' ? { tipo: o[k] } : o[k]; this[k] = criarArma(a.tipo, a); cena.add(this[k].G); }
+    if (o.narigao) { const n = new THREE.Group(), g = new THREE.SphereGeometry(1, 18, 14), mt = toon(o.pele, { traco: .2 }); const a = mk(g, mt, n, true), b = mk(g, mt, n, true); a.scale.set(.03, .032, .075); a.rotation.x = .35; b.scale.set(.036, .034, .036); b.position.set(0, -.026, .06); this.adereco(n, 'cabeca', { pos: [0, -.045, .2] }); }
+    if (o.orelhudo) for (const s of [-1, 1]) { const g = new THREE.Group(), c = new THREE.ConeGeometry(1, 1, 14).translate(0, .45, 0); mk(c, toon(o.pele), g, true).scale.set(.085, .36, .04); const d = mk(c, toon(0xc07868), g, true, false); d.scale.set(.052, .28, .024); d.position.set(0, .01, .022); this.adereco(g, 'cabeca', { pos: [s * .17, .02, 0], giro: [0, -s * 25, -s * 74], anima: (q, t) => { q.rotation.z = -s * (74 + 5 * Math.max(0, Math.sin(t * 2.3 + (o.fase || 0)) - .6) * 6) * RAD; } }); }
+    this.duas = this.arma && !this.arma.noBraco && !['adaga', 'pistola', 'maca'].includes(this.arma.tipo); const p0 = o.postura || (this.armaE?.postura === 'escudo' ? 'escudo' : this.armaE?.tipo === 'arco' ? 'arco' : this.arma ? (this.arma.postura === 'espada' && o.umaMao ? 'umamao' : this.arma.postura) : 'parado'); this.post.push([-1e6, p0]); this.acoes.push({ t: -1e6, m: MOV[p0], op: {} });
+  }
+  limpa() { this.cache.clear(); this.mixM?.clear(); this.dist = null; return this; }
+  // ----- roteiro -----
+  faz(t, nome, op = {}) { const m = MOV[nome]; if (!m) throw new Error(`movimento desconhecido: ${nome}. Existem: ${Object.keys(MOV).join(', ')}`); this.acoes = this.acoes.filter((a) => a.t < t - 1e-6 || a.t < -1e5); const vel = op.vel || 1; if (m.postura) this.post.push([t, nome]); this.acoes.push({ t, m, op }); this.limpa(); if (m.av && op.av !== false) { const [a, b, d] = m.av, y = this.raiz(t).vira * RAD, k = d * (typeof op.av === 'number' ? op.av : 1) * this.esc; this.empurra(t + a / vel, [Math.sin(y) * k, Math.cos(y) * k], (b - a) / vel, op.ritmoAv || (m.reacao ? 'o' : 's')); } const g = m.golpe != null ? t + m.golpe / vel : null; return { t, golpe: g, fim: t + fim(m, op), m }; }
+  postura(t, nome) { this.faz(t, nome); return this; }
+  // anda ate [x,z] com um movimento de locomocao e volta para a postura
+  anda(t0, t1, [x, z], { mov = 'andar', ritmo = 'l', vira = true, para = true, vel } = {}) { const p = this.posBase(t0), i = this.impulso(1e6); this.base.push([t0, ...p], [t1, x - i[0], z - i[1], ritmo]); if (vira) { const r = this.raiz(t0).pos; const a = Math.atan2(x - r[0], z - r[2]) / RAD + (mov === 'recuar' ? 180 : 0); this.vir.push({ t: t0 - .05, a, d: .16 }); } this.faz(t0, mov, { mix: .14, vel }); if (para) this.faz(t1, this.posturaEm(t0), { mix: .2 }); return this.limpa(); }
+  vai(t0, t1, [x, z], ritmo = 's') { const p = this.posBase(t0), i = this.impulso(1e6); this.base.push([t0, ...p], [t1, x - i[0], z - i[1], ritmo]); return this.limpa(); }
+  olha(t, alvo, d = .18) { this.vir.push({ t, a: alvo, d }); this.vir.sort((a, b) => a.t - b.t); return this.limpa(); }
+  empurra(t, [x, z], d = .3, r = 'o') { this.imp.push([t, x, z, d, r]); return this.limpa(); }
+  sobe(t, y, r = 'l') { this.alt.push([t, y, r]); this.alt.sort((a, b) => a[0] - b[0]); return this.limpa(); }
+  cara(t, c, d = .07) { this.caras.push([t, cara(c), d]); this.caras.sort((a, b) => a[0] - b[0]); return this; }
+  fala(t0, t1) { this.falas.push([t0, t1]); return this; }
+  some(t, v = false) { this.visT.push([t, v]); this.visT.sort((a, b) => a[0] - b[0]); return this; }
+  guardaArma(t, v = false) { this.armaT.push([t, v]); this.armaT.sort((a, b) => a[0] - b[0]); return this; }
+  // prende qualquer malha num osso (orelha, chifre, cauda, mochila). osso: cabeca, peito, quadril. pos e giro (graus) no espaco do osso; anima(obj, t) opcional
+  adereco(obj, osso = 'cabeca', { pos = [0, 0, 0], giro = [0, 0, 0], anima } = {}) { const g = new THREE.Group(); obj.position.set(...pos); obj.rotation.set(...giro.map((x) => x * RAD)); g.add(obj); semCorte(g); this.G.add(g); (this.aderecos ||= []).push({ g, obj, osso, anima }); return this; }
+  // ----- estado -----
+  posturaEm(t) { let r = this.post[0][1]; for (const [a, n] of this.post) if (a <= t) r = n; return r; }
+  posBase(t) { const b = this.base.slice().sort((p, q) => p[0] - q[0]); return trilha(b.map(([a, x, z, r]) => [a, [x, z], r]), t); }
+  impulso(t) { let x = 0, z = 0; for (const [a, dx, dz, d, r] of this.imp) if (t > a) { const k = RITMO[r](clamp((t - a) / d)); x += dx * k; z += dz * k; } return [x, z]; }
+  posXZ(t) { const [a, b] = this.posBase(t), [c, d] = this.impulso(t); return [a + c, b + d]; }
+  anguloDe(v, t, p) { if (typeof v.a === 'number') return v.a; const q = v.a.posXZ ? v.a.posXZ(t) : v.a; return Math.atan2(q[0] - p[0], q[1] - p[1]) / RAD; }
+  raiz(t) { const p = this.posXZ(t); let a = null; for (const v of this.vir) { if (v.t > t) break; const n = this.anguloDe(v, t, p); if (a === null) { a = n; continue; } const k = v.d ? ss(0, v.d, t - v.t) : 1; let d = ((n - a + 540) % 360 + 360) % 360 - 180; a += d * k; } return { pos: [p[0], this.piso(p[0], p[1]) + trilha(this.alt, t), p[1]], vira: a }; }
+  distancia(t) { const D = this.dist ||= new Map(), h = 1 / 60, i0 = Math.floor(t / h); const at = (i) => { if (i <= -120) return 0; if (D.has(i)) return D.get(i); let j = i; while (j > -120 && !D.has(j)) j--; let s = D.get(j) || 0, p = this.posXZ(j * h); for (let k = j + 1; k <= i; k++) { const q = this.posXZ(k * h); s += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; D.set(k, s); } return s; }; return lerp(at(i0), at(i0 + 1), t / h - i0); }
+  indice(t) { let i = 0; while (i + 1 < this.acoes.length && this.acoes[i + 1].t <= t) i++; return i; }
+  poseDe(i, t) {
+    const a = this.acoes[i], m = a.m, op = a.op, u = t - a.t, F = fim(m, op), post = POSTURA[this.posturaEm(a.t)] || BASE; let fase = 0; if (m.loco) { const L = Math.abs(m.loco.L) * this.esc; fase = (op.noLugar ? u * (op.noLugar === true ? m.loco.vel : op.noLugar) : this.distancia(t) - this.distancia(Math.max(a.t, -1.9))) / L + (op.fase || 0); }
+    const de = i > 0 && !m.postura ? this.poseDe(i - 1, a.t) : null; const armado = m.loco && this.arma && this.duas && post !== POSTURA.parado; let P;
+    if (u > F && !m.segura) P = mistura(post, post, 0); else P = avalia(m, Math.max(0, Math.min(u, F)), { ...op, fase, volta: m.loop ? m.base : post, base: post, arma: op.arma ?? armado, de });
+    let mix = op.mix ?? (m.reacao ? .025 : m.postura ? .16 : .06);
+    // quem ja estava longe da pose nova (curvado, no meio de outro golpe) nao pode teleportar: a mistura cresce com a distancia
+    if (i > 0 && de) { const M = this.mixM ||= new Map(); let x = M.get(a); if (x === undefined) { const q0 = volta360(de, m.loop ? m.base || post : post), n = avalia(m, 0, { ...op, fase: 0, volta: m.loop ? m.base : post, base: post, arma: op.arma ?? false, de }), D = (c, e) => Math.hypot(...q0[c].map((v, j) => v - n[c][j])) * e; x = clamp((D('q', 1) + D('qr', .008) + D('c', .01) + D('h', .004) + Math.max(D('md', .5), D('me', .5), D('pd', .5), D('pe', .5))) * .13, 0, .13); M.set(a, x); } mix = Math.max(mix, x); } if (i > 0 && u < mix) { const q = this.poseDe(i - 1, t); P = mistura(volta360(q, P), P, RITMO.s(clamp(u / mix))); }
+    else if (u > F && u < F + .12 && !m.segura) { const q = avalia(m, F, { ...op, volta: post, de }); P = mistura(volta360(q, P), P, RITMO.s((u - F) / .12)); }
+    return P;
+  }
+  pose(t) {
+    const i = this.indice(t), a = this.acoes[i], P = this.poseDe(i, t), vivo = this.o.imovel || (a.m.reacao && a.m.segura) ? 0 : 1, r = Math.sin(t * 2.7 + (this.o.fase || 0)), q = Math.sin(t * 1.9 + 1 + (this.o.fase || 0));
+    const R = { ...P }; if (vivo && !a.m.loco) { R.q = [P.q[0] + .006 * q, P.q[1] + .006 * r - .004, P.q[2]]; R.c = [P.c[0] + 1.3 * r, P.c[1] + q, P.c[2]]; R.h = [P.h[0] - .8 * r, P.h[1] + .8 * q, P.h[2]]; R.md = [P.md[0], P.md[1] + .014 * r, P.md[2]]; R.me = [P.me[0], P.me[1] + .012 * r, P.me[2]]; }
+    for (const [t0, d, f] of this.treme) if (t > t0 && t < t0 + d) { const k = f * (1 - (t - t0) / d); R.q = [R.q[0] + Math.sin(t * 190) * k, R.q[1], R.q[2] + Math.cos(t * 170) * k]; } return R;
+  }
+  S(t) { const k = Math.round(t * 1e5); let s = this.cache.get(k); if (!s) { if (this.cache.size > 900) this.cache.clear(); const r = this.raiz(t); s = resolve(this.pose(t), { ...r, esc: this.esc, ombro: this.corpo.ombro, pega2: this.arma?.pega2, armaD: !!this.arma && !this.arma.noBraco, armaE: !!this.armaE && !this.armaE.noBraco }); s.raiz = r; this.cache.set(k, s); } return s; }
+  // [base, ponta] da parte que bate, no instante t
+  trecho(t, parte = 'd') {
+    const S = this.S(t), s = this.esc; const L = S.lado; if (parte === 'arma' || parte === 'armaE') { const e = parte === 'armaE', A = e ? this.armaE : this.arma, l = e ? L.e : L.d; if (!A) return [l.pulso.clone(), l.punho.clone()]; const f = (y) => l.punho.clone().addScaledVector(l.arma, y * s).add(V(0, 0, A.lado ? A.lado * s * clamp((y - .5) * 3) : 0).applyQuaternion(this.qArma(l))); return [f(A.base), f(A.ponta)]; }
+    if (parte === 'pd' || parte === 'pe') { const l = L[parte[1]]; return [l.torn.clone().lerp(l.joelho, .25), l.ponta.clone()]; } if (parte === 'jd' || parte === 'je') { const l = L[parte[1]]; return [l.joelho.clone(), l.joelho.clone().addScaledVector(V().subVectors(l.joelho, l.coxa).normalize(), .06 * s)]; } if (parte === 'cd' || parte === 'ce') { const l = L[parte[1]]; return [l.cotovelo.clone(), l.cotovelo.clone().addScaledVector(V().subVectors(l.cotovelo, l.ombro).normalize(), .05 * s)]; }
+    if (parte === 'cb') return [S.cabeca.clone(), S.cabeca.clone().add(V(0, .08, .2).multiplyScalar(s).applyQuaternion(S.Q.cabeca))]; if (parte === 'palmas') { const m = L.d.punho.clone().lerp(L.e.punho, .5); return [m.clone(), m.add(V(0, 0, .12 * s).applyQuaternion(S.Q.raiz))]; } if (parte === 'boca') return [L.d.punho.clone(), this.arma?.cano ? this.arma.cano.clone().multiplyScalar(s).applyQuaternion(this.qArma(L.d)).add(L.d.punho) : L.d.punho.clone().addScaledVector(L.d.arma, .28 * s)]; if (parte === 'flecha') return [L.d.punho.clone(), L.e.punho.clone()];
+    const l = L[parte] || L.d; return [l.pulso.clone(), l.punho.clone().addScaledVector(V().subVectors(l.punho, l.pulso).normalize(), .05 * s)];
+  }
+  qArma(l) { const Yy = l.arma, X = V(0, 0, 1).applyQuaternion(l.Qmao); X.addScaledVector(Yy, -X.dot(Yy)).normalize(); return base3(X, Yy, V().crossVectors(X, Yy)); }
+  rosto(t) { let i = 0; while (i + 1 < this.caras.length && this.caras[i + 1][0] <= t) i++; const [a, c, d] = this.caras[i]; let r = c; if (i && t < a + d) r = misturaCara(this.caras[i - 1][1], c, (t - a) / d); r = { ...r }; const n = (this.o.fase || 0) * 1.3 + t, b = n % 3.1, p = b < .13 ? 1 - Math.abs(b / .13 * 2 - 1) : 0; if (r.abre > .4) r.abre *= 1 - p; for (const [f0, f1] of this.falas) if (t > f0 && t < f1) { const w = Math.abs(Math.sin(t * 17) * .6 + Math.sin(t * 29 + 1) * .4) * ss(f0, f0 + .06, t) * ss(f1, f1 - .06, t); r.boca = Math.max(r.boca * .4, w * .75); } for (const k in r) r[k] = Math.round(r[k] * 40) / 40; return r; }
+  visivel(t, T = this.visT) { let v = T[0][1]; for (const [a, b] of T) if (a <= t) v = b; return v; }
+  acaoEm(t) { return this.acoes[this.indice(t)]; }
+  vida(t) { let v = this.vidaMax; for (const [a, d] of this.dano) if (t >= a) v -= d; return Math.max(0, v); }
+  desenha(t, vento = V()) {
+    const v = this.visivel(t), S = this.S(t); this.G.visible = v; const va = v && this.visivel(t, this.armaT); for (const k of ['arma', 'armaE']) if (this[k]) this[k].G.visible = k === 'arma' ? va : v; for (const m of this.manchas) m.visible = v && luzes.contato.value > 0; if (!v) return;
+    { const e = this.esc, K = luzes.contato.value, poe = (m, x, y, z, w, d, a, k) => { const c = this.piso(x, z); m.position.set(x, c + .014, z); m.rotation.y = a; m.scale.set(w * e, 1, d * e); m.material.uniforms.k.value = K * k(Math.max(0, y - c) / e); }, a = S.raiz.vira * RAD; ['d', 'e'].forEach((l, i) => { const p = S.lado[l].torn; poe(this.manchas[i], p.x + Math.sin(a) * .06 * e, p.y, p.z + Math.cos(a) * .06 * e, .34, .5, a, (h) => .95 * (1 - ss(.1, .5, h))); }); const q = S.quadril, c = S.cabeca, b = Math.hypot(c.x - q.x, c.z - q.z); poe(this.manchas[2], (q.x + c.x) / 2, q.y, (q.z + c.z) / 2, 1.05, 1.05 + b, Math.atan2(c.x - q.x, c.z - q.z), (h) => .5 * (1 - ss(.7, 2.2, h))); }
+    for (const a of this.aderecos || []) { a.g.position.copy(S[a.osso]); a.g.quaternion.copy(S.Q[a.osso]); a.g.scale.setScalar(this.esc); a.anima?.(a.obj, t); } this.corpo.posar(S, { t, passado: (d) => this.S(t - d), vento, rosto: this.rosto(t), piso: this.piso(S.raiz.pos[0], S.raiz.pos[2]) });
+    for (const [k, l] of [['arma', S.lado.d], ['armaE', S.lado.e]]) { const A = this[k]; if (!A) continue; A.G.scale.setScalar(this.esc); if (A.noBraco) { const f = V().subVectors(l.pulso, l.cotovelo).normalize(), fora = V(l.sx * .35, .1, 1).applyQuaternion(S.Q.raiz); const Yy = fora.addScaledVector(f, -fora.dot(f)).normalize(); A.G.position.copy(l.cotovelo).lerp(l.pulso, .7).addScaledVector(Yy, .07 * this.esc); A.G.quaternion.copy(base3(f, Yy, V().crossVectors(f, Yy))); } else if (A.tipo === 'arco') { const Yy = l.arma, fr = V().subVectors(l.punho, S.lado.e.ombro); fr.addScaledVector(Yy, -fr.dot(Yy)).normalize(); A.G.position.copy(l.punho); A.G.quaternion.copy(base3(V().crossVectors(Yy, fr), Yy, fr)); A.G.updateMatrixWorld(true); const a = this.acaoEm(t), u = (t - a.t) * (a.op.vel || 1), c = a.m.corda, pega = c && u > c[0] && u < c[1]; posarArco(A, pega ? S.lado.d.punho : null, pega || (c && u > .1 && u < c[1])); } else { A.G.position.copy(l.punho); A.G.quaternion.copy(this.qArma(l)); } A.G.updateMatrixWorld(true); }
+  }
+}

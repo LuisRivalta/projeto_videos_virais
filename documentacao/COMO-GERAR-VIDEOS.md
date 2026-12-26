@@ -16,7 +16,7 @@ Instalação num PC novo: `INSTALACAO.md`, nesta pasta.
 ## Organização
 ```
 documentacao\        regras do projeto inteiro (este arquivo e o padrão viral)
-ferramentas\         scripts que servem a todos os vídeos (áudio, PS2 longo)
+ferramentas\         scripts que servem a todos os vídeos (áudio, PS2 longo, teste antigo do anime 3D)
 roteiros\            banco de roteiros ainda não produzidos (esperando escolha)
 historias\           uma pasta por história (onoda, melado, desaparecida...)
   <historia>\
@@ -79,6 +79,29 @@ O `build.py` da skill só faz cenas de 4,4 s. Para um vídeo inteiro, use
     coordenadas locais do grupo;
   - voz de outra pessoa ou de telefone: `"vozes"` e `"filtros"` no `audio.json`;
   - efeitos de terror no `audio_reels`: `sting`, `rasga`, `chama`, `vibra`, `drone` e `tv` (os dois últimos pedem `d`).
+
+## Receita anime 3D (skill `anime-3d`, estilo aprovado em 25/12/2026)
+Desenho 3D com contorno e sombra de anime, luta coreografada, armas, magia e HUD de RPG. A skill fica no próprio
+projeto (`.claude\skills\anime-3d`), então vai junto no clone. O `SKILL.md` dela tem a lista completa de movimentos,
+armas, efeitos, câmeras e sons. Exemplos prontos em `exemplo\`: `duelo.mp4` (luta de 26 s), `arsenal.mp4` e `elenco.jpg`.
+
+**O que faz o estilo (não abrir mão):**
+- **A luz conta a história**: uma cor dominante por cena, e o momento forte troca a luz inteira. Luz fria contra quente.
+- **Fogo e magia iluminam de verdade** o rosto, a roupa e o chão (os efeitos da skill já levam a luz junto).
+- **Personagem que se destaca do fundo**: roupa escura em cenário escuro some.
+- **Luta com corte a cada 0,7 a 1,5 s**, close no olho antes do golpe grande, quadro preto e branco só no golpe final.
+- **Janela do sistema** (azul normal, laranja no "ERRO") e legenda branca com a palavra-chave em amarelo.
+
+**Passos:**
+1. `falas.txt` + `audio.json` e, depois, `audio_reels... falas` e `narracao` (gera `vo.wav` e `timeline.js`).
+2. Copiar `cenas\modelo.js` da skill para `historias\<nome>\arquivos\vN\cena.js`. Não copiar o motor nem criar junção.
+3. Escrever a cena presa às palavras: `N.S(3)` é o começo da fala 3 e `N.W(3, 'espada')` é o instante da palavra.
+4. Rodar o conferidor (`node .claude\skills\anime-3d\render.mjs confere <cena.js>`), que acha golpe fora da tela, tempo morto e texto coberto. Depois olhar a folha: `node .claude\skills\anime-3d\render.mjs folha <cena.js> folha.png 0 61 60 12`.
+5. Vídeo com narração, efeitos e legenda: `node .claude\skills\anime-3d\render.mjs video <cena.js> <saida.mp4> --partes 4 --audio vo.wav`.
+   Uns 0,25 s por quadro numa RTX 4060, ou cerca de 8 minutos para 61 s.
+6. Capas: `render.mjs quadros <cena.js> 12.4 capas`, no instante mais forte.
+
+O kit antigo (`ferramentas\anime_3d`) foi só o teste da Jéssica na floresta e não deve ser usado em vídeo novo.
 
 ## Receita low poly (a do Onoda v2)
 1. `falas.txt`: uma fala por linha. Gerar cada fala separada com o script de narração (`falas\fNN.mp3/json`).

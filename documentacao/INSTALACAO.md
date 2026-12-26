@@ -53,6 +53,8 @@ Feche e abra o terminal (e o Claude Code) depois.
 ## 5. O que o repositório não traz (o gerador recria)
 - `mudo.mp4`, `*_mudo.mp4`, `*.wav`, `.work\`, `stills\`, `revisao\`, `tmp\`, `*.snaps\`: temporários e vídeos sem som,
   refeitos pelos passos de cada história (ver o `LEIA-ME.md` dela). Os vídeos finais e as capas estão em `videos\`.
+- A skill `anime-3d` já vem no repositório (`.claude\skills`) e acha o kit da seção 3 sozinha: não precisa de junção.
+  Só o teste antigo `ferramentas\anime_3d` precisa da junção `node_modules` abaixo, trocando o caminho.
 - `node_modules` do Melado: crie a junção para o kit em cada versão antes de renderizar:
   `New-Item -ItemType Junction -Path historias\melado\arquivos\v2\node_modules -Target "$HOME\claude-animation-skills\kit\node_modules"`
 

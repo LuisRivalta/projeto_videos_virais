@@ -1,0 +1,22 @@
+// Enquadramentos prontos. Cada um devolve f(t, u) para palco.plano(t, f). u = 0..1 dentro do plano.
+import { V, RAD, lerp, clamp, ss, RITMO } from './base.js';
+const media = (A, t, a = .32, b = .12, n = 7) => { let x = 0, z = 0; for (let i = 0; i < n; i++) { const [p, q] = A.posXZ(t - a + (a + b) * i / (n - 1)); x += p / n; z += q / n; } return V(x, A.piso(x, z), z); };
+const alt = (A, t) => { let y = 0; for (let i = 0; i < 5; i++) y += (A.S(t - i * .05).quadril.y - A.S(t - i * .05).raiz.pos[1] - .8 * A.esc) / 5; return y; };
+const ang = (o, u) => (Array.isArray(o) ? lerp(o[0], o[1], u) : o), giro = (c, d, a, h) => V(c.x + Math.sin(a * RAD) * d, h, c.z + Math.cos(a * RAD) * d);
+// luta de lado, cabendo os dois. gira = graus em volta (0 = de lado); dist multiplica a distancia; max = ate onde a camera abre (passou disso, fica com A e deixa B sair do quadro)
+export const dupla = (A, B, { gira = 0, dist = 1, alto = 1.05, f = 34, mira = .95, min = 3.1, rol = 0, lado = 1, ab = .9, max = 13 } = {}) => (t, u) => { const a = media(A, t), b = media(B, t), c = a.clone().lerp(b, .5), ex = V(b.x - a.x, 0, b.z - a.z), L = ex.length(), base = Math.atan2(ex.x, ex.z) / RAD - 90 * lado, larg = L + .82 * Math.max(A.esc, B.esc), tg = Math.tan(f / 2 * RAD) * 9 / 16, D0 = Math.max(min, larg / 2 / tg), teto = max * Math.max(A.esc, B.esc), D = Math.min(D0, teto) * ang(dist, u), sobe = Math.max(0, alt(A, t), alt(B, t)) * .5; if (D0 > teto) c.copy(a).lerp(b, clamp((teto * tg - .55 * A.esc) / L)); return { p: giro(c, D, base + ang(gira, u), c.y + ang(alto, u) + sobe * .6), l: V(c.x, c.y + Math.max(mira, .125 * D) + sobe, c.z), f, rol: ang(rol, u), ab }; }; // longe, a mira sobe: os pes ficam no terco de baixo e nao sobra meia tela de chao
+// close no rosto. lado = graus a partir da frente do personagem
+export const rosto = (A, { lado = 24, dist = 1.35, alto = .02, f = 30, mira = -.05, ab = 1.5, rol = 0 } = {}) => (t, u) => { const S = A.S(t), s = A.esc, c = S.cabeca.clone().multiplyScalar(.4).add(A.S(t - .08).cabeca.clone().multiplyScalar(.6)), v = A.raiz(t).vira; return { p: giro(c, ang(dist, u) * s, v + ang(lado, u), c.y + ang(alto, u) * s), l: c.clone().add(V(0, mira * s, 0)), f, ab, rol: ang(rol, u) }; };
+// corpo inteiro. lado em graus a partir da frente; alto baixo = heroico
+export const corpo = (A, { lado = 20, dist = 3.6, alto = .7, mira = .92, f = 34, rol = 0, ab = 1 } = {}) => (t, u) => { const c = media(A, t, .2, .05), s = A.esc, v = A.raiz(t).vira, y = alt(A, t) * .7; return { p: giro(c, ang(dist, u) * s, v + ang(lado, u), c.y + ang(alto, u) * s + y * .4), l: V(c.x, c.y + ang(mira, u) * s + y, c.z), f, rol: ang(rol, u), ab }; };
+// por cima do ombro de A, olhando para B
+export const ombro = (A, B, { dist = 1.5, lado = .45, alto = 1.5, mira = 1.05, f = 38, ab = 1.1 } = {}) => (t, u) => { const a = media(A, t, .1, 0), b = media(B, t, .1, 0), d = b.clone().sub(a).setY(0).normalize(), r = V(-d.z, 0, d.x); return { p: a.clone().addScaledVector(d, -ang(dist, u) * A.esc).addScaledVector(r, ang(lado, u) * A.esc).setY(a.y + ang(alto, u) * A.esc), l: b.clone().setY(b.y + mira * B.esc), f, ab, foco: undefined }; };
+// na frente de quem corre, recuando junto
+export const corrida = (A, { lado = 18, dist = 3, alto = .75, mira = .85, f = 46, rol = 0 } = {}) => corpo(A, { lado, dist, alto, mira, f, rol, ab: .9 });
+// do chao, olhando para cima
+export const chao = (A, { lado = 30, dist = 2.2, mira = 1.2, f = 48, rol = 0 } = {}) => corpo(A, { lado, dist, alto: .16, mira, f, rol, ab: .7 });
+export const topo = (A, { dist = 6, f = 40, gira = 0 } = {}) => (t, u) => { const c = media(A, t); return { p: V(c.x + Math.sin(ang(gira, u) * RAD) * .8, c.y + ang(dist, u), c.z + Math.cos(ang(gira, u) * RAD) * .8), l: c, f, ab: .5 }; };
+// segue um ponto que voa: pos(t) => Vector3
+export const segue = (pos, { atras = 1.6, lado = .3, alto = .25, f = 50 } = {}) => (t) => { const p = pos(t), d = pos(t + .02).sub(pos(t - .02)); if (d.lengthSq() < 1e-8) d.set(0, 0, 1); d.normalize(); const r = V(-d.z, 0, d.x); return { p: p.clone().addScaledVector(d, -atras).addScaledVector(r, lado).add(V(0, alto, 0)), l: p.clone().addScaledVector(d, 1.2), f, ab: .8, foco: atras }; };
+// livre: de/ate = { p:[x,y,z], l:[x,y,z], f, rol }
+export const livre = (de, ate = de, r = 's') => (t, u) => { const k = RITMO[r](u), m = (a, b) => a.map((x, i) => lerp(x, b[i], k)); return { p: m(de.p, ate.p), l: m(de.l, ate.l), f: lerp(de.f || 36, ate.f || de.f || 36, k), rol: lerp(de.rol || 0, ate.rol || 0, k), ab: de.ab ?? 1 }; };
