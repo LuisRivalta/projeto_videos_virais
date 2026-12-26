@@ -33,12 +33,19 @@ FILTROS = {# comédia: bonequinho em pânico (17% mais agudo), alto-falante de e
            'prefeito': ',asetrate=28080,aresample=48000,atempo=0.8547,acompressor=threshold=0.12:ratio=4,volume=1.5',
            'estacao': ',highpass=f=500,lowpass=f=3400,acompressor=threshold=0.1:ratio=6,aecho=0.8:0.6:110|220:0.35|0.2,volume=3.4,alimiter=limit=0.8',
            'ceu': ',asetrate=21120,aresample=48000,atempo=1.1364,lowpass=f=2600,aecho=0.8:0.7:120|260:0.4|0.25,volume=1.5',
+           # valentão de queixo quadrado: 22% mais grave, comprimido e com sala
+           'chad': ',asetrate=18700,aresample=48000,atempo=1.2834,bass=g=5:f=110,acompressor=threshold=0.12:ratio=5,aecho=0.8:0.55:55|130:0.3|0.18,volume=1.7',
+           # gigante do tamanho de uma montanha: 32% mais grave, com eco de vale
+           'gigante': ',asetrate=16320,aresample=48000,atempo=1.4706,bass=g=7:f=90,acompressor=threshold=0.1:ratio=6,aecho=0.8:0.75:180|390|620:0.45|0.3|0.18,volume=1.9,alimiter=limit=0.85',
            'telefone': ',highpass=f=420,lowpass=f=3000,acompressor=threshold=0.1:ratio=6,volume=1.6',   # voz saindo do celular
            # voz "do outro lado": 8% mais grave sem mudar a duração (fala do edge-tts em 24 kHz) + eco curto
            'outra': ',asetrate=22080,aresample=48000,atempo=1.0870,aecho=0.8:0.5:70:0.22',
            # criança: 22% mais aguda sem mudar a duração + eco leve; "_tel" sai pelo celular
            'crianca': ',asetrate=29280,aresample=48000,atempo=0.8197,aecho=0.8:0.4:45:0.18',
            'crianca_tel': ',asetrate=29280,aresample=48000,atempo=0.8197,highpass=f=420,lowpass=f=3000,acompressor=threshold=0.1:ratio=6,volume=1.6',
+           # mulher de voz mais grave (8%) e velhinho trêmulo
+           'madura': ',asetrate=22080,aresample=48000,atempo=1.0870,bass=g=2:f=180',
+           'velho': ',asetrate=25400,aresample=48000,atempo=0.9449,vibrato=f=6.5:d=0.45,highpass=f=180',
            # velha: 15% mais grave
            'grave': ',asetrate=20400,aresample=48000,atempo=1.1765',
            # coisa que fala pela boca de alguém: bem grave, tremida e com eco duplo
@@ -176,7 +183,10 @@ def mix(p):
             continue
         partes.append(f'{src},volume={g},adelay={ms}|{ms}[c{k}]')
         rot.append(f'[c{k}]')
-    grafo = ';'.join(partes) + f";{''.join(rot)}amix=inputs={len(rot)}:normalize=0,atrim=0:{total},loudnorm=I=-14:TP=-1.0:LRA=9[a]"
+    # "ganho" no audio.json: volume fixo + limitador, para o drop da música bater mais forte que a fala (o loudnorm achata)
+    ganho = conf(p).get('ganho')
+    norma = f'volume={ganho},alimiter=limit=0.89:level=false:attack=3:release=60' if ganho else 'loudnorm=I=-14:TP=-1.0:LRA=9'
+    grafo = ';'.join(partes) + f";{''.join(rot)}amix=inputs={len(rot)}:normalize=0,atrim=0:{total},{norma}[a]"
     ff('-i', p / 'vo.wav', *[x for e in extras for x in ('-i', e)], '-filter_complex', grafo, '-map', '[a]', '-ar', 48000, '-ac', 2, p / 'mix.wav')
     print('mix.wav', total, 's,', len(cues), 'efeitos')
 

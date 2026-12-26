@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-br"><head><meta charset="utf-8"><title>mogopolis</title>
+<style>
+  @font-face { font-family: 'Mont'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Mont'; src: url('node_modules/@fontsource/montserrat/files/montserrat-latin-900-normal.woff2') format('woff2'); font-weight: 900; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  #stage { position: relative; width: 720px; height: 1280px; overflow: hidden; font-family: 'Mont', sans-serif; }
+  canvas { display: block; }
+  .stroke { text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000, 0 -4px 0 #000, 0 4px 0 #000, -4px 0 0 #000, 4px 0 0 #000, 0 7px 0 #000; }
+  #cap { position: absolute; left: 10px; width: 700px; top: 800px; text-align: center; font: 800 58px/1.05 'Mont'; white-space: nowrap; color: #fff; visibility: hidden; transform-origin: 50% 60%; }
+  .k { color: #ffe21a; }
+  #big { position: absolute; left: 0; width: 720px; top: 205px; text-align: center; font: 900 128px/1 'Mont'; color: #fff; white-space: nowrap; visibility: hidden; transform-origin: 50% 50%; }
+  #big small { display: block; font: 900 54px/1.15 'Mont'; color: #ffe21a; }
+  #parte { position: absolute; left: 260px; width: 200px; top: 150px; padding: 8px 0; background: #e0261b; color: #fff; text-align: center; font: 900 30px/1 'Mont'; border-radius: 8px; visibility: hidden; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; } #fade { position: absolute; inset: 0; background: #000; opacity: 0; }
+  #cta { position: absolute; left: 30px; width: 660px; top: 330px; text-align: center; font: 900 80px/1.05 'Mont'; color: #fff; visibility: hidden; }
+  #cta small { display: block; margin-top: 34px; font: 900 44px/1.15 'Mont'; color: #ffe21a; }
+  .capa { position: absolute; left: 0; width: 720px; text-align: center; visibility: hidden; }
+  #shade { inset: 0; height: 1280px; background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.15) 36%, rgba(0,0,0,0) 60%, rgba(0,0,0,.8) 86%); }
+  #tag { top: 176px; left: 110px; width: 500px; padding: 9px 0; background: #e0261b; color: #fff; font: 900 29px/1 'Mont'; border-radius: 6px; }
+  #l1 { top: 238px; font: 900 72px/1 'Mont'; color: #fff; white-space: nowrap; }
+  #l2 { top: 316px; font: 900 100px/.98 'Mont'; color: #ffe21a; white-space: nowrap; }
+  #l3 { top: 1010px; font: 900 39px/1.15 'Mont'; color: #fff; white-space: nowrap; }
+  #l3 b { display: inline-block; margin-top: 8px; background: #e0261b; padding: 5px 18px; text-shadow: none; font-size: 32px; border-radius: 6px; }
+  #arrow { position: absolute; visibility: hidden; }
+  #hud { position: fixed; left: 730px; top: 10px; color: #aaa; font: 13px monospace; }
+</style>
+<script type="importmap">{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }</script>
+</head><body>
+<div id="stage">
+  <canvas id="fx" width="720" height="1280" style="position:absolute;left:0;top:0"></canvas><div id="fade"></div><div id="parte">PARTE 2</div>
+  <div id="big" class="stroke"></div><div id="cap" class="stroke"></div><div id="flash"></div>
+  <div id="cta" class="stroke">QUEM É<br>ESSE VELHO?!<small>SEGUE PRA NÃO<br>PERDER A PARTE 3</small></div>
+  <div id="shade" class="capa"></div><div id="tag" class="capa">VOCÊ NÃO VAI ACREDITAR</div>
+  <div id="l1" class="capa stroke"></div><div id="l2" class="capa stroke"></div><div id="l3" class="capa stroke"></div>
+  <svg id="arrow" viewBox="0 0 150 150" style="left:218px;top:752px;width:130px"><path d="M10 120 C 30 60, 70 40, 112 42" stroke="#000" stroke-width="24" fill="none" stroke-linecap="round"/><path d="M10 120 C 30 60, 70 40, 112 42" stroke="#e0261b" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M144 44 L 102 16 L 102 72 Z" fill="#e0261b" stroke="#000" stroke-width="5" stroke-linejoin="round"/></svg>
+</div><div id="hud"></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>

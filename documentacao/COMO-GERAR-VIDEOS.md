@@ -63,6 +63,18 @@ ser apagados, o gerador recria.
   - `render_partes.sh` renderiza em 4 partes paralelas (79 s de vídeo em uns 4 minutos);
   - `audio_reels` ganhou as vozes `prefeito`, `estacao` e `ceu` e o efeito `arquivo` (um `.wav` da pasta, como a
     trilha); a música precisa ficar uns 11 dB abaixo da voz.
+- O que a Mogópolis ensinou (meme com cara de edit; base em `historias\mogopolis\arquivos\v1`):
+  - `src\mog.js` tem o personagem que se transforma (`pessoa().set(0 a 1)`) e uma cidade pronta com dia, tarde e noite;
+  - efeitos de edit no `main.js` (`post`: preto e branco, vermelho, violeta, RGB, borrão radial, negativo) e desenhos 2D no `fx.js`;
+  - a batida da música nasce no drop e os cortes usam a mesma grade (`B` e `DROP` no `overlay.js`);
+  - `"ganho"` no `audio.json` troca o loudnorm por volume fixo com limitador, para o drop bater mais forte que a fala;
+  - folhas de revisão uma por vez: nove navegadores juntos estouram o tempo da placa de vídeo.
+  - mudou só um trecho? `historias\mogopolis\arquivos\remendo.py` renderiza esses quadros e costura no resto (menos de 1 minuto);
+  - música que o usuário baixou fica em `historias\<nome>\musicas\` (fora do git). `arquivos\musicas.py` encaixa cada trecho no segundo certo
+    e `som_real.sh` mixa e troca só o som. Entregar sempre também a versão sem música, porque o app pode silenciar a gravação;
+  - volume da música: medir na faixa do celular (250 Hz a 9 kHz) e deixar uns 4 dB abaixo da voz, fala por fala. 10 dB abaixo ficou baixo;
+  - mudou só o final? Criar uma `vN` nova e reaproveitar o começo já renderizado (`arquivos\parte2\v2\emenda.sh`);
+  - `audio_reels falas` grava tudo de novo e `narracao` usa o que já existe em `falas\`: ao trocar uma fala, rodar os dois.
 
 ## Receita PS2 (a da Desaparecida, skill `ps2`)
 O `build.py` da skill só faz cenas de 4,4 s. Para um vídeo inteiro, use

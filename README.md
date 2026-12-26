@@ -27,7 +27,7 @@ em código com o Claude Code: roteiro, narração, cena 3D, efeitos sonoros e ca
 | PS2 (jogo de 2001 a 2005, rua à noite) | `ps2` + `ferramentas\ps2_longo` | Desaparecida |
 | Low poly (PS1/N64) | `low-poly` | Onoda |
 | Anime 3D (contorno, luz de fogo, cenário denso) | `anime-3d` (deste projeto, em `.claude\skills`) | nenhuma ainda; exemplos na pasta `exemplo` da skill |
-| 3D cartoon "what if" | `zach-d-films` (engine copiada para a pasta da história) | Melado, Rabicópolis (bonequinhos próprios) |
+| 3D cartoon "what if" | `zach-d-films` (engine copiada para a pasta da história) | Melado, Rabicópolis e Mogópolis (bonequinhos próprios) |
 
 Vozes: só `pt-BR-AntonioNeural` (narrador) e `pt-BR-FranciscaNeural`, pelo edge-tts (sem chave de API).
 Os vídeos sem som, os `.wav` e as pastas temporárias não vão para o repositório: o gerador recria.

@@ -12,3 +12,8 @@ __pycache__/
 *.pyc
 .claude/scheduled_tasks.lock
 .claude/settings.local.json
+# músicas comerciais usadas nos vídeos: não vão para o repositório
+historias/*/musicas/
+# versões com música comercial (o repositório é público); as "sem música" vão
+historias/mogopolis/videos/Mogópolis - parte 1.mp4
+historias/mogopolis/videos/Mogópolis - parte 2.mp4
