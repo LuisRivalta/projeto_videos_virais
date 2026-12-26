@@ -113,6 +113,12 @@ armas, efeitos, câmeras e sons. Exemplos prontos em `exemplo\`: `duelo.mp4` (lu
    Uns 0,25 s por quadro numa RTX 4060, ou cerca de 8 minutos para 61 s.
 6. Capas: `render.mjs quadros <cena.js> 12.4 capas`, no instante mais forte.
 
+O que a Interrogação ensinou (série; base em `historias\interrogacao\arquivos\parte3\v2`):
+- um arquivo por lugar (`b1.js` a `b4.js`) e o `monta.sh` junta os blocos, os efeitos, a risada e a narração; mudou só o som, `bash monta.sh saida.mp4 ""` não renderiza de novo;
+- barra de vida do inimigo em cima dele e a do herói no canto; estilo jogo de luta só se pedirem;
+- dois lutadores de lado não cabem na tela em pé: usar `cam.dupla` com `gira` de 25 a 40 graus;
+- **luta ainda é ponto fraco:** o duelo da parte 3 não agradou muito. Antes de renderizar uma luta, mostrar um trecho dela para aprovação. Variar câmera e distância, montar sequência de golpes e não deixar a explosão tapar o impacto.
+
 O kit antigo (`ferramentas\anime_3d`) foi só o teste da Jéssica na floresta e não deve ser usado em vídeo novo.
 
 ## Receita low poly (a do Onoda v2)

@@ -1,0 +1,27 @@
+{
+ "voz": "pt-BR-AntonioNeural",
+ "rapido": 1.12,
+ "gap": 0.18,
+ "inicio": 0.2,
+ "cauda": 3.2,
+ "vozes": {
+  "5": "pt-BR-FranciscaNeural",
+  "7": "pt-BR-FranciscaNeural",
+  "8": "pt-BR-FranciscaNeural",
+  "13": "pt-BR-FranciscaNeural"
+ },
+ "filtros": {
+  "11": "prefeito"
+ },
+ "gaps": {
+  "1": 0.35,
+  "4": 0.35,
+  "6": 0.3,
+  "8": 0.3,
+  "9": 0.3,
+  "11": 0.3,
+  "12": 0.3,
+  "14": 0.35,
+  "15": 1.0
+ }
+}

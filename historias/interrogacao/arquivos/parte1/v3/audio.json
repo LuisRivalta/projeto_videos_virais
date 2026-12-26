@@ -1,0 +1,10 @@
+{
+ "voz": "pt-BR-AntonioNeural",
+ "rapido": 1.18,
+ "gap": 0.16,
+ "inicio": 0.2,
+ "cauda": 2.7,
+ "vozes": { "8": "pt-BR-FranciscaNeural", "11": "pt-BR-FranciscaNeural", "17": "pt-BR-FranciscaNeural", "18": "pt-BR-FranciscaNeural" },
+ "filtros": { "4": "prefeito", "14": "prefeito", "15": "coro", "19": "prefeito" },
+ "gaps": { "1": 0.3, "3": 0.35, "4": 0.25, "5": 0.25, "6": 0.35, "7": 0.35, "8": 0.25, "10": 0.3, "11": 0.45, "12": 0.9, "13": 0.8, "14": 0.35, "15": 0.55, "16": 0.4, "17": 0.25, "18": 0.25, "19": 0.4 }
+}

@@ -32,7 +32,7 @@ P.plano(0, cam.corrida(A)); P.plano(1.1, cam.dupla(A, B, { gira: [-10, 5] }));
 L.bate(1.7, A, 'corte', B);                              // 1.7 = instante do CONTATO
 L.bate(2.3, B, 'esmaga', A, { erra: true }); A.faz(2.05, 'esquivaTras');
 L.bate(3.0, A, 'chuteGiratorio', B, { tela: true, lenta: .2 });
-P.hud.vida(A); P.hud.vida(B, { lado: 'd', nivel: 'NV 47' });
+P.hud.vida(A, { estilo: 'jogador' }); P.hud.vida(B, { nivel: 'NV 47' });
 L.passos(); P.pronto();                                  // sempre no fim, nesta ordem
 ```
 Unidades: metro, segundo e grau. O personagem olha para +Z; `vira: 90` olha para +X (direita da tela).
@@ -100,7 +100,12 @@ Ver todos quadro a quadro: `node SKILL/render.mjs catalogo SKILL/cenas/catalogo.
 - Cena de noite que funciona: tudo azul e roxo, e só a lâmpada e as janelas em amarelo.
 
 ## HUD: `P.hud`
-`legenda(t0, t1, 'texto <b>amarelo</b>')`, `janela(t0, t1, html, { erro })`, `vida(ator, { lado, nivel })`, `combo(L.golpes)`, `titulo`, `carta(t0, t1, { nome, rank, desc, cor })`, `escolha(t0, t1, 'A', texto)`. Medidas em 720x1280: manter o importante entre y 147 e 1000.
+`legenda(t0, t1, 'texto <b>amarelo</b>')`, `janela(t0, t1, html, { erro })`, `vida(ator, { estilo, nivel, t0, t1 })`, `combo(L.golpes)`, `titulo`, `carta(t0, t1, { nome, rank, desc, cor })`, `escolha(t0, t1, 'A', texto)`. Medidas em 720x1280: manter o importante entre y 147 e 1000.
+
+**Barra de vida** (`estilo`):
+- `'cima'` é o **padrão** e o que se usa no inimigo: fica em cima da cabeça dele, acompanha o corpo e vai de verde para amarela, laranja e vermelha. Opções: `alto` (metros acima da cabeça), `pos: (t) => V` (outro ponto, para bicho coberto), `larg`, `nome: false`.
+- `'jogador'`: a do herói, no canto de cima da tela.
+- `'luta'`: duas barras no topo (`lado: 'e'` e `'d'`), cara de jogo de luta. Só quando pedirem.
 
 ## O que faz parecer anime de alto nível
 - **Uma cor por cena**, e a luz troca no momento forte. Personagem escuro em cenário escuro some: dê a ele uma cor que contraste.

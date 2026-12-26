@@ -31,6 +31,6 @@ A.faz(18.4, 'carregar', { mix: .2 }); A.cara(18.4, 'furia'); P.fx.aura(A, 18.5, 
 // 6. golpe final
 B.faz(19.4, 'pesada'); B.vai(19.41, 19.42, [A.posXZ(19)[0] + 4.2, 0]); P.recentra(19.42, A, B); P.plano(19.42, cam.dupla(A, B, { gira: [0, 0], alto: .35, dist: [1, .94], max: 22 })); P.plano(20.02, cam.ombro(B, A, { alto: 1.5, dist: 1.7, lado: .6 })); L.bate(20.52, A, 'saque', B, { alcance: 6, reacao: 'cambaleia', dano: 80, lenta: .3, congela: .3 }); P.som(20.3, 'saque');
 P.plano(20.4, cam.dupla(A, B, { gira: [-6, 6], alto: .45, dist: [1.05, 1.15] })); B.faz(21.5, 'desaba'); B.cara(20.6, 'surpresa'); L.chao(22.5, V(...B.raiz(22.5).pos), 1); P.som(22.5, 'queda'); P.recentra(21.35, A, B); P.plano(21.35, cam.dupla(A, B, { gira: [30, 24], alto: .5, dist: .95 })); A.cara(21, 'frio');
-P.hud.vida(A, { nivel: 'NV 12' }); P.hud.vida(B, { lado: 'd', nivel: 'NV 47' }); P.hud.combo(L.golpes.filter((t) => t > 4.4 && t < 6)); P.hud.combo(L.golpes.filter((t) => t > 11.9 && t < 14.3));
+P.hud.vida(A, { estilo: 'jogador', nivel: 'NV 12' }); P.hud.vida(B, { nivel: 'NV 47' }); P.hud.combo(L.golpes.filter((t) => t > 4.4 && t < 6)); P.hud.combo(L.golpes.filter((t) => t > 11.9 && t < 14.3));
 P.hud.legenda(0, 1.4, 'Ele é nível <b>47</b>'); P.hud.legenda(6.8, 8.1, 'Achei que tinha <b>acabado</b>'); P.hud.legenda(17.5, 18.6, 'Então eu lembrei do <b>golpe</b>'); P.hud.titulo(22.6, 24, '<b>VITÓRIA</b>', { y: 380 }); P.som(22.6, 'nivel');
 L.passos(); P.pronto();
